@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Runbit ชุมชน</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* ชุมชน Runbit: ธีมและรูปแบบข้อมูลเดียวกับหน้าหลัก */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --code-bg: #e2e7ec;
+  --fg: #14202b;
+  --muted: #55636f;
+  --line: #c9d1d9;
+  --accent: #c12a22;
+  --accent-ink: #ffffff;
+  --off: #9aa6b1;
+  --font-body: "IBM Plex Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Sans Thai", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1419; --surface: #171e26; --code-bg: #1d2630; --fg: #e5eaef; --muted: #98a6b3;
+    --line: #2b3641; --accent: #ff5a4d; --accent-ink: #1a0504; --off: #5d6b78; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1419; --surface: #171e26; --code-bg: #1d2630; --fg: #e5eaef; --muted: #98a6b3;
+  --line: #2b3641; --accent: #ff5a4d; --accent-ink: #1a0504; --off: #5d6b78; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px; background-position: -1px -1px;
+}
+.wrap { max-width: 860px; margin: 0 auto; }
+header.top { padding-block: 28px 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.mark { font-family: var(--font-mono); font-weight: 700; letter-spacing: -.02em; }
+.mark b { color: var(--accent); }
+nav { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 14px; }
+nav a { color: var(--muted); text-decoration: none; padding: 2px 0; border-bottom: 1px solid transparent; }
+nav a:hover, nav a:focus-visible { color: var(--fg); border-bottom-color: var(--accent); outline: none; }
+section { padding-block: 36px; border-top: 1px solid var(--line); background: var(--bg); }
+h2 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 6px; text-wrap: balance; }
+h2 small { font-family: var(--font-mono); font-size: .8rem; color: var(--accent); display: block; letter-spacing: .08em; margin-bottom: 6px; font-weight: 400; }
+p { margin: 0 0 14px; max-width: 42em; }
+.muted { color: var(--muted); }
+code { font-family: var(--font-mono); font-size: .92em; background: var(--code-bg); padding: 1px 6px; border-radius: 4px; }
+pre { margin: 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.65; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; overflow-x: auto; }
+pre code { background: none; padding: 0; font-size: inherit; }
+button { font: inherit; font-size: 14px; background: var(--accent); color: var(--accent-ink); border: 0; padding: 9px 16px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+button:hover { filter: brightness(1.08); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+footer { padding-block: 36px 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; background: var(--bg); }
+h3 { font-size: 1.1rem; margin: 0 0 10px; }
+.lh { margin-top: 32px; }
+.account { margin: 14px 0 20px; max-width: 42em; }
+.who { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.who img { width: 28px; height: 28px; border-radius: 50%; }
+.form { display: grid; gap: 8px; max-width: 640px; margin: 8px 0 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.form label, legend { font-size: 14px; color: var(--muted); }
+input:not([type="radio"]), textarea { font: inherit; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; width: 100%; min-width: 0; }
+#pcode { font-family: var(--font-mono); font-size: 14px; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.radio { display: inline-flex; gap: 6px; color: var(--fg) !important; font-size: 15px !important; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+button:disabled { opacity: .6; cursor: default; }
+button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 3px 10px; font-size: 13px; }
+.prow { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.prow:first-child { border-top: 1px solid var(--line); }
+.ptitle { font-weight: 700; font-size: 1.05rem; color: var(--fg); text-decoration: none; border-bottom: 2px solid var(--accent); overflow-wrap: anywhere; }
+.meta { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.pdesc { margin: 6px 0 0; overflow-wrap: anywhere; }
+.post { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.post:first-child { border-top: 1px solid var(--line); }
+.post .top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.post .top b { color: var(--fg); }
+.post p { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chip { font-size: 12px; padding: 1px 9px; border-radius: 99px; border: 1px solid var(--accent); color: var(--accent); }
+.chip.problem { background: var(--accent); color: var(--accent-ink); }
+.back { color: var(--muted); text-decoration: none; font-size: 14px; }
+.back:hover, .back:focus-visible { color: var(--fg); }
+#pvhead h2 { margin: 14px 0 4px; overflow-wrap: anywhere; }
+#pvhead pre { margin-top: 14px; }
+@media (prefers-reduced-motion: no-preference) { nav a { transition: border-color .15s, color .15s; } }
+
+a.btn { display: inline-block; font-size: 14px; background: var(--accent); color: var(--accent-ink); padding: 9px 16px; border-radius: 6px; text-decoration: none; font-weight: 500; }
+a.btn:hover { filter: brightness(1.08); }
+a.btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.pgbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.pgbar button.ghost { padding: 4px 11px; }
+#pgcode, #pginp { font-family: var(--font-mono); font-size: 14px; line-height: 1.55; tab-size: 2; }
+.out { background: var(--code-bg); color: var(--fg); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 60px; }
+.out .err { color: var(--accent); }
+.out .hint { color: var(--muted); }
+.runbox { margin-top: 14px; display: grid; gap: 10px; max-width: 640px; }
+#signin-actions { margin: 0 0 14px; }
+.sub { margin: 0 0 6px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="mark">Run<b>bit</b></div>
+  <nav aria-label="เมนู">
+    <a href="#signin">ลงชื่อเข้าใช้</a>
+    <a href="#play">เขียนโค้ด</a>
+    <a href="#community">ชุมชน</a>
+    <a href="index.html" id="mainlink">&larr; หน้าหลัก Runbit</a>
+  </nav>
+</header>
+
+<div id="listview">
+<section id="signin">
+  <h2><small>06 · บัญชี</small>ลงชื่อเข้าใช้</h2>
+  <p>หน้านี้ไม่มีรหัสผ่านของตัวเอง ใช้บัญชี Claude ของคุณ ส่วนเขียนโค้ดด้านล่างใช้ได้โดยไม่ต้องลงชื่อเข้าใช้ ส่วนสร้างโปรเจกต์และพูดคุยต้องลงชื่อเข้าใช้ก่อน</p>
+  <div id="account" class="account" role="status"></div>
+  <div id="signin-actions" class="row" hidden>
+    <a class="btn" href="https://claude.ai/login" target="_blank" rel="noopener noreferrer">ลงชื่อเข้าใช้ที่ Claude</a>
+    <button type="button" id="recheck" class="ghost">ตรวจสอบอีกครั้ง</button>
+    <span id="recheckmsg" class="muted" role="status"></span>
+  </div>
+</section>
+
+<section id="play">
+  <h2><small>06 · เขียนโค้ด</small>ลองเขียนรันบิต</h2>
+  <p>เขียนโค้ดแล้วกดรัน ถ้าโปรแกรมใช้ <code>Ipt()</code> ให้ใส่ค่าในช่องข้อมูลนำเข้า บรรทัดละค่า โค้ดที่เขียนไว้จะค้างอยู่ในเครื่องนี้ เมื่อโค้ดใช้ได้แล้วกดส่งไปเป็นโปรเจกต์ใหม่ได้</p>
+  <div class="form">
+    <div class="pgbar" id="pgex" role="group" aria-label="โค้ดตัวอย่าง"><button type="button" class="ghost" data-i="0">คำนวณ</button><button type="button" class="ghost" data-i="1">เลขฐาน</button><button type="button" class="ghost" data-i="2">ลอจิกเกต</button><button type="button" class="ghost" data-i="3">Ipt + If</button><button type="button" class="ghost" data-i="4">Loop</button><button type="button" class="ghost" data-i="5">ตัวบวก 4 บิต</button><button type="button" class="ghost" data-i="6">ลองทำผิด</button></div>
+    <label for="pgcode">โค้ดรันบิต</label>
+    <textarea id="pgcode" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="8000"></textarea>
+    <label for="pginp">ข้อมูลนำเข้าสำหรับ Ipt (บรรทัดละค่า)</label>
+    <textarea id="pginp" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="1000"></textarea>
+    <div class="row">
+      <button type="button" id="pgrun">รัน</button>
+      <button type="button" id="pgclear" class="ghost">ล้างผลลัพธ์</button>
+      <button type="button" id="pguse" class="ghost">ใช้เป็นโค้ดโปรเจกต์</button>
+      <span id="pgmsg" class="muted" role="status"></span>
+    </div>
+    <pre class="out" id="pgout" aria-live="polite"></pre>
+  </div>
+</section>
+
+<section id="community">
+  <h2><small>06 · ชุมชน</small>ชุมชน</h2>
+  <p>สร้างโปรเจกต์ด้วยรันบิต แล้วเปิดหน้าพูดคุยเพื่อแชร์ไอเดียหรือบอกปัญหา</p>
+  <form id="pform" class="form" hidden>
+    <h3>สร้างโปรเจกต์ใหม่</h3>
+    <label for="ptitle">ชื่อโปรเจกต์</label>
+    <input id="ptitle" type="text" maxlength="80" required autocomplete="off">
+    <label for="pdesc">เล่าสั้นๆ ว่าทำอะไร</label>
+    <textarea id="pdesc" rows="3" maxlength="500"></textarea>
+    <label for="pcode">โค้ดรันบิต</label>
+    <textarea id="pcode" rows="8" maxlength="8000" spellcheck="false" placeholder='Dy("สวัสดี");'></textarea>
+    <div class="row"><button type="submit" id="pbtn">สร้างและไปหน้าพูดคุย</button><span id="pmsg" class="muted" role="status"></span></div>
+  </form>
+  <h3 class="lh">โปรเจกต์ทั้งหมด</h3>
+  <div id="plist"></div>
+</section>
+</div>
+
+<div id="projview" hidden>
+  <section>
+    <a href="#community" class="back">← กลับไปชุมชน</a>
+    <div id="pvhead"></div>
+    <h3 class="lh">พูดคุย</h3>
+    <div id="pvposts"></div>
+    <form id="qform" class="form" hidden>
+      <fieldset>
+        <legend>ประเภท</legend>
+        <label class="radio"><input type="radio" name="kind" value="idea" checked> ไอเดีย</label>
+        <label class="radio"><input type="radio" name="kind" value="problem"> ปัญหา</label>
+      </fieldset>
+      <label for="qtext">ข้อความ</label>
+      <textarea id="qtext" rows="4" maxlength="1000" required></textarea>
+      <div class="row"><button type="submit" id="qbtn">โพสต์</button><span id="qmsg" class="muted" role="status"></span></div>
+    </form>
+    <p id="qnote" class="muted" hidden></p>
+  </section>
+</div>
+
+<footer>
+  <p>แนวคิดและการออกแบบภาษาโดย ปวริศ มากระจันทร์ ตัวแปลภาษาเขียนขึ้นด้วยความช่วยเหลือของ AI</p>
+</footer>
+</div>
+
+<script>
+(function(){
+class BLErr extends Error{constructor(m,l,c){super(m);this.msg=m;this.line=l;this.col=c;}}
+class RetSig{constructor(v){this.value=v;}}
+const KW=new Set(['ipt','dy','btd','dty','cr','not','bit','bits','and','or','xor','if','else','loop','def','ret']);
+const GATES=['and','or','xor'],FUNCS=['ipt','dy','btd','dty','cr','not','bit','bits'];
+const TW='จริง',FW='เท็จ';
+const isL=c=>/\p{L}/u.test(c),isAN=c=>/[\p{L}\p{N}]/u.test(c),isM=c=>/\p{M}/u.test(c),isD=c=>c>='0'&&c<='9';
+const tok=(kind,value,line,col,ecol)=>({kind,value,line,col,ecol});
+function fmt(v){
+  if(v===null||v===undefined)return '';
+  if(Array.isArray(v))return v.map(fmt).join(' ');
+  if(typeof v==='boolean')return v?TW:FW;
+  if(typeof v==='number'){
+    if(Number.isInteger(v)&&Math.abs(v)<1e15)return String(v);
+    return String(parseFloat(v.toPrecision(12)));
+  }
+  return String(v);
+}
+function truthy(v){
+  if(v===null||v===undefined)return false;
+  if(typeof v==='string'||Array.isArray(v))return v.length>0;
+  return !!v;
+}
+function equal(a,b){
+  if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((x,i)=>equal(x,b[i]));
+  const sa=typeof a==='string',sb=typeof b==='string';
+  if(sa!==sb)return false;
+  if(typeof a==='boolean')a=+a;
+  if(typeof b==='boolean')b=+b;
+  return a===b;
+}
+function tokenize(src){
+  const toks=[];let i=0,n=src.length,line=1,ls=0;
+  while(i<n){
+    const c=src[i];
+    if(c==='\n'){line++;i++;ls=i;continue;}
+    if(c===' '||c==='\t'||c==='\r'){i++;continue;}
+    if(c==='#'){while(i<n&&src[i]!=='\n')i++;continue;}
+    const col=i-ls+1;
+    if(isD(c)||(c==='.'&&i+1<n&&isD(src[i+1]))){
+      if(c==='0'&&i+1<n&&'bBxXoO'.includes(src[i+1])){
+        const base={b:2,x:16,o:8}[src[i+1].toLowerCase()];
+        let k=i+2;while(k<n&&isAN(src[k]))k++;
+        const txt=src.slice(i+2,k);
+        const ok=base===2?/^[01]+$/:base===8?/^[0-7]+$/:/^[0-9a-fA-F]+$/;
+        if(!ok.test(txt))throw new BLErr("เลขฐานไม่ถูกต้อง '"+src.slice(i,k)+"'",line,col);
+        toks.push(tok('NUM',parseInt(txt,base),line,col,k-ls+1));i=k;continue;
+      }
+      let j=i;while(j<n&&(isD(src[j])||src[j]==='.'))j++;
+      const text=src.slice(i,j);
+      if(!/^(\d+\.?\d*|\.\d+)$/.test(text))throw new BLErr("รูปแบบตัวเลขไม่ถูกต้อง '"+text+"'",line,col);
+      if(j<n&&(isL(src[j])||src[j]==='_'))throw new BLErr('ตัวเลขติดกับตัวอักษร (ลืมเว้นวรรคหรือใส่เครื่องหมายหรือเปล่า?)',line,col);
+      toks.push(tok('NUM',parseFloat(text),line,col,j-ls+1));i=j;continue;
+    }
+    if(c==='"'||c==='“'||c==='”'){
+      let j=i+1;const buf=[];
+      for(;;){
+        if(j>=n||src[j]==='\n')throw new BLErr('ข้อความไม่ได้ปิดด้วยเครื่องหมายคำพูด "',line,col);
+        const d=src[j];
+        if(d==='\\'&&j+1<n){
+          const e=src[j+1],m={n:'\n',t:'\t','"':'"','\\':'\\'};
+          buf.push(m[e]!==undefined?m[e]:e);j+=2;continue;
+        }
+        if(d==='"'||d==='“'||d==='”')break;
+        buf.push(d);j++;
+      }
+      toks.push(tok('STR',buf.join(''),line,col,j-ls+2));i=j+1;continue;
+    }
+    if(isL(c)||c==='_'){
+      let j=i+1;
+      while(j<n&&(isAN(src[j])||src[j]==='_'||isM(src[j])))j++;
+      toks.push(tok('ID',src.slice(i,j),line,col,j-ls+1));i=j;continue;
+    }
+    if(c==='='){
+      if(i+1<n&&src[i+1]==='X'){
+        let k=i+2;
+        if(!(k<n&&(isAN(src[k])||src[k]==='_'||isM(src[k])))){
+          while(k<n&&(src[k]===' '||src[k]==='\t'))k++;
+          if(k<n&&(isAN(src[k])||'_"“”(.'.includes(src[k]))){
+            toks.push(tok('NE','=X',line,col,col+2));i+=2;continue;
+          }
+        }
+      }
+      toks.push(tok('EQ','=',line,col,col+1));i++;continue;
+    }
+    if(c==='≠'){toks.push(tok('NE','≠',line,col,col+1));i++;continue;}
+    if('+-*/(){};,'.includes(c)){toks.push(tok('OP',c,line,col,col+1));i++;continue;}
+    throw new BLErr("ไม่รู้จักอักขระ '"+c+"'",line,col);
+  }
+  toks.push(tok('EOF',null,line,i-ls+1,i-ls+1));
+  return toks;
+}
+const desc=t=>t.kind==='EOF'?'จบโปรแกรม':"'"+t.value+"'";
+class P{
+  constructor(t){this.t=t;this.p=0;}
+  cur(){return this.t[this.p];}
+  peek(k=1){return this.t[Math.min(this.p+k,this.t.length-1)];}
+  nxt(){const k=this.t[this.p];if(k.kind!=='EOF')this.p++;return k;}
+  kw(t){t=t||this.cur();return(t.kind==='ID'&&KW.has(t.value.toLowerCase()))?t.value.toLowerCase():null;}
+  isOp(v){const c=this.cur();return c.kind==='OP'&&c.value===v;}
+  err(m,t){t=t||this.cur();throw new BLErr(m,t.line,t.col);}
+  expectOp(v,m,t){if(!this.isOp(v))this.err(m,t);return this.nxt();}
+  plain(t){return t.kind==='ID'&&this.kw(t)===null&&t.value!==TW&&t.value!==FW;}
+  program(){
+    const s=[];
+    while(this.cur().kind!=='EOF'){
+      if(this.isOp(';')){this.nxt();continue;}
+      if(this.isOp('}'))this.err('มี } เกินมา โดยไม่มี { คู่กัน');
+      s.push(this.stmt());
+    }
+    return s;
+  }
+  block(){
+    const o=this.cur();
+    if(!this.isOp('{'))this.err('ต้องมีบล็อก { ... } ต่อจากตรงนี้ แต่เจอ '+desc(o));
+    this.nxt();
+    const s=[];
+    while(!this.isOp('}')){
+      if(this.cur().kind==='EOF')this.err('ขาด } สำหรับปิดบล็อกที่เปิดไว้ตรงนี้',o);
+      if(this.isOp(';')){this.nxt();continue;}
+      s.push(this.stmt());
+    }
+    this.nxt();
+    return s;
+  }
+  multi(){
+    let j=this.p;const names=[];
+    for(;;){
+      const t=this.t[Math.min(j,this.t.length-1)];
+      if(!this.plain(t))return null;
+      names.push(t.value);
+      const nx=this.t[Math.min(j+1,this.t.length-1)];
+      if(nx.kind==='OP'&&nx.value===','){j+=2;continue;}
+      if(nx.kind==='EQ'&&names.length>=2)return [names,j+1];
+      return null;
+    }
+  }
+  stmt(){
+    const c=this.cur(),k=this.kw();
+    if(k==='if')return this.ifs();
+    if(k==='loop')return this.loop();
+    if(k==='def')return this.def();
+    if(k==='else')this.err('Else ต้องอยู่ต่อจากบล็อกของ If เท่านั้น');
+    let multi=null,node;
+    if(c.kind==='ID'&&k===null&&this.peek().kind==='OP'&&this.peek().value===',')multi=this.multi();
+    if(k==='ret'){
+      this.nxt();
+      if(!this.isOp('('))this.err('หลัง Ret ต้องมีวงเล็บ เช่น Ret (S, C);');
+      node=['ret',this.args(false),c];
+    }else if(multi){
+      this.p=multi[1]+1;
+      node=['massign',multi[0],this.expr(),c];
+    }else if(c.kind==='ID'&&k===null&&this.peek().kind==='EQ'){
+      if(c.value===TW||c.value===FW)this.err("'"+c.value+"' เป็นคำสงวน ใช้เป็นชื่อตัวแปรไม่ได้");
+      this.nxt();this.nxt();
+      node=['assign',c.value,this.expr(),c];
+    }else{
+      node=['expr',this.expr(),c];
+    }
+    if(this.isOp(';'))this.nxt();
+    else{
+      const prev=this.p?this.t[this.p-1]:c;
+      throw new BLErr('ขาดเครื่องหมาย ; ท้ายคำสั่ง',prev.line,prev.ecol);
+    }
+    return node;
+  }
+  def(){
+    const t=this.nxt(),name=this.cur();
+    if(!this.plain(name))this.err('หลัง Def ต้องตามด้วยชื่อชุดคำสั่ง เช่น Def FullAdder (A, B, C) { ... }');
+    this.nxt();
+    this.expectOp('(','หลังชื่อ '+name.value+' ต้องมีวงเล็บรายชื่อค่าที่รับ เช่น Def '+name.value+' (A, B) { ... }');
+    const params=[];
+    if(this.isOp(')'))this.nxt();
+    else for(;;){
+      const p=this.cur();
+      if(!this.plain(p))this.err('ชื่อค่าที่รับในวงเล็บของ Def ต้องเป็นชื่อตัวแปร');
+      if(params.includes(p.value))this.err("ชื่อ '"+p.value+"' ซ้ำในรายการค่าที่รับ",p);
+      params.push(this.nxt().value);
+      if(this.isOp(',')){this.nxt();continue;}
+      if(this.isOp(')')){this.nxt();break;}
+      this.err('ในวงเล็บของ Def ต้องคั่นด้วย , หรือปิดด้วย ) แต่เจอ '+desc(this.cur()));
+    }
+    const body=this.block();
+    if(this.isOp(';'))this.nxt();
+    return ['def',name.value,params,body,t];
+  }
+  ifs(){
+    const t=this.nxt();
+    this.expectOp('(','หลัง If ต้องมี ( เงื่อนไข ) เช่น If (A = B) { ... }');
+    const cond=this.expr();
+    this.expectOp(')','ลืมปิดวงเล็บ ) ของเงื่อนไข If');
+    const then=this.block();let els=null;
+    if(this.kw()==='else'){
+      this.nxt();
+      els=this.kw()==='if'?[this.ifs()]:this.block();
+    }
+    if(this.isOp(';'))this.nxt();
+    return ['if',cond,then,els,t];
+  }
+  loop(){
+    const t=this.nxt();
+    this.expectOp('(','หลัง Loop ต้องมี ( จำนวนรอบ ) เช่น Loop (3) { ... }');
+    const cnt=this.expr();
+    this.expectOp(')','ลืมปิดวงเล็บ ) ของจำนวนรอบ Loop');
+    const body=this.block();
+    if(this.isOp(';'))this.nxt();
+    return ['loop',cnt,body,t];
+  }
+  expr(){
+    const k=this.kw();
+    if(GATES.includes(k)){
+      const t=this.nxt();
+      if(this.cur().kind==='EQ'){this.nxt();return ['gate',k,this.chain(),t];}
+      if(this.isOp('('))return ['gatefn',k,this.args(false),t];
+      this.err('หลัง '+t.value+' ต้องตามด้วย = (เช่น '+t.value+' = (A = B)) หรือ ( ) (เช่น '+t.value+'(A, B))');
+    }
+    return this.chain();
+  }
+  chain(){
+    const first=this.cur(),items=[this.arith()],ops=[];
+    while(this.cur().kind==='EQ'||this.cur().kind==='NE'){ops.push(this.nxt().kind);items.push(this.arith());}
+    return ops.length?['chain',items,ops,first]:items[0];
+  }
+  arith(){
+    let l=this.term();
+    while(this.cur().kind==='OP'&&(this.cur().value==='+'||this.cur().value==='-')){
+      const op=this.nxt();l=['bin',op.value,l,this.term(),op];
+    }
+    return l;
+  }
+  term(){
+    let l=this.unary();
+    while(this.cur().kind==='OP'&&(this.cur().value==='*'||this.cur().value==='/')){
+      const op=this.nxt();l=['bin',op.value,l,this.unary(),op];
+    }
+    return l;
+  }
+  unary(){
+    if(this.cur().kind==='OP'&&(this.cur().value==='+'||this.cur().value==='-')){
+      const op=this.nxt(),e=this.unary();
+      return op.value==='-'?['neg',e,op]:e;
+    }
+    return this.primary();
+  }
+  primary(){
+    const c=this.cur();
+    if(c.kind==='NUM'||c.kind==='STR'){this.nxt();return ['lit',c.value];}
+    if(c.kind==='ID'){
+      const k=this.kw();
+      if(FUNCS.includes(k)){
+        this.nxt();
+        if(!this.isOp('('))this.err('หลัง '+c.value+' ต้องมีวงเล็บ ( ) เช่น '+c.value+'(...)');
+        return ['call',k,this.args(k==='btd'||k==='dty'),c];
+      }
+      if(GATES.includes(k))this.err(c.value+' ต้องเขียนเป็นนิพจน์เต็ม เช่น '+c.value+' = (A = B) หรือ '+c.value+'(A, B) (ใส่ในวงเล็บถ้าจะรวมกับการคำนวณ)');
+      if(k==='if'||k==='else'||k==='loop'||k==='def'||k==='ret')this.err('ใช้ '+c.value+' ภายในนิพจน์ไม่ได้');
+      if(k===null&&c.value!==TW&&c.value!==FW&&this.peek().kind==='OP'&&this.peek().value==='('){
+        this.nxt();
+        return ['ucall',c.value,this.args(false),c];
+      }
+      this.nxt();
+      if(c.value===TW)return ['lit',true];
+      if(c.value===FW)return ['lit',false];
+      return ['var',c.value,c];
+    }
+    if(c.kind==='OP'&&c.value==='('){
+      this.nxt();
+      const e=this.expr();
+      this.expectOp(')','ลืมปิดวงเล็บ ) ให้ครบคู่',c);
+      return e;
+    }
+    this.err('ไวยากรณ์ผิด: ตรงนี้ควรเป็นตัวเลข ข้อความ ตัวแปร หรือนิพจน์ แต่เจอ '+desc(c));
+  }
+  args(assignOk){
+    const o=this.expectOp('(','ต้องมีวงเล็บ (');
+    const a=[];
+    if(this.isOp(')')){this.nxt();return a;}
+    for(;;){
+      const c=this.cur();
+      if(assignOk&&!a.length&&c.kind==='ID'&&this.kw()===null&&this.peek().kind==='EQ'&&c.value!==TW&&c.value!==FW){
+        this.nxt();this.nxt();a.push(['assign',c.value,this.expr(),c]);
+      }else a.push(this.expr());
+      if(this.isOp(',')){this.nxt();continue;}
+      if(this.isOp(')')){this.nxt();return a;}
+      this.err('ในวงเล็บต้องคั่นด้วย , หรือปิดด้วย ) แต่เจอ '+desc(this.cur()),this.cur().kind==='EOF'?o:null);
+    }
+  }
+}
+class I{
+  constructor(inputs){
+    this.v=Object.create(null);this.funcs=Object.create(null);this.locals=null;this.depth=0;
+    this.out=[];this.inp=inputs.slice();this.steps=0;
+  }
+  run(src){
+    const prog=new P(tokenize(src)).program();
+    for(const st of prog)if(st[0]==='def')this.funcs[st[1]]=[st[2],st[3]];
+    this.block(prog);
+  }
+  e(m,t){return new BLErr(m,t?t.line:null,t?t.col:null);}
+  known(n){return (this.locals!==null&&n in this.locals)||n in this.v;}
+  lookup(n){return (this.locals!==null&&n in this.locals)?this.locals[n]:this.v[n];}
+  put(n,x){(this.locals!==null?this.locals:this.v)[n]=x;}
+  push(s){
+    if(this.out.length>=2000)throw this.e('ผลลัพธ์ยาวเกิน 2,000 บรรทัด จึงหยุดให้');
+    this.out.push(s);
+  }
+  block(ss){for(const s of ss)this.exec(s);}
+  exec(st){
+    if(++this.steps>3000000)throw this.e('โปรแกรมทำงานนานเกินไป (อาจวนซ้ำไม่จบ) จึงหยุดให้');
+    const k=st[0];
+    if(k==='assign')this.ev(st);
+    else if(k==='def')this.funcs[st[1]]=[st[2],st[3]];
+    else if(k==='massign'){
+      const names=st[1],v=this.ev(st[2]),t=st[3];
+      if(!Array.isArray(v))throw this.e('ฝั่งขวามี 1 ค่า แต่ตัวแปรมี '+names.length+' ตัว (ฝั่งขวาต้องเป็นชุดคำสั่งที่ Ret หลายค่า หรือ Bits(...))',t);
+      if(v.length!==names.length){
+        const hint=(st[2][0]==='call'&&st[2][1]==='bits')?' (ถ้าใช้ Bits ลองใส่ความกว้าง เช่น Bits(x, 4))':'';
+        throw this.e('ฝั่งขวาให้ '+v.length+' ค่า แต่ตัวแปรมี '+names.length+' ตัว'+hint,t);
+      }
+      names.forEach((nm,i)=>this.put(nm,v[i]));
+    }else if(k==='ret'){
+      if(this.locals===null)throw this.e('Ret ใช้ได้เฉพาะภายในบล็อก Def',st[2]);
+      const vals=st[1].map(a=>this.ev(a));
+      throw new RetSig(vals.length===0?'':vals.length===1?vals[0]:vals);
+    }else if(k==='expr'){
+      const e=st[1],v=this.ev(e);
+      if(e[0]==='gate'||e[0]==='gatefn')this.push(fmt(v));
+    }else if(k==='if'){
+      if(truthy(this.ev(st[1])))this.block(st[2]);
+      else if(st[3]!==null)this.block(st[3]);
+    }else if(k==='loop'){
+      const n=this.ev(st[1]);
+      if(typeof n==='boolean'||typeof n==='string'||Array.isArray(n)||!Number.isInteger(n))throw this.e('จำนวนรอบของ Loop ต้องเป็นจำนวนเต็ม',st[3]);
+      if(n<0)throw this.e('จำนวนรอบของ Loop ต้องไม่ติดลบ',st[3]);
+      if(n>1000000)throw this.e('จำนวนรอบมากเกินไป (สูงสุด 1,000,000 รอบ)',st[3]);
+      for(let i=1;i<=n;i++){this.put('_',i);this.block(st[2]);}
+    }
+  }
+  ev(n){
+    const k=n[0];
+    if(k==='lit')return n[1];
+    if(k==='var'){
+      if(!this.known(n[1]))throw this.e("ตัวแปร '"+n[1]+"' ยังไม่ได้กำหนดค่า (ต้องเขียน "+n[1]+' = ...; ก่อนใช้)',n[2]);
+      return this.lookup(n[1]);
+    }
+    if(k==='assign'){const v=this.ev(n[2]);this.put(n[1],v);return v;}
+    if(k==='neg'){
+      const v=this.ev(n[1]);
+      if(typeof v==='string'||Array.isArray(v))throw this.e('ใส่เครื่องหมายลบหน้าข้อความหรือชุดค่าไม่ได้',n[2]);
+      return -(+v);
+    }
+    if(k==='bin')return this.arith(n[1],this.ev(n[2]),this.ev(n[3]),n[4]);
+    if(k==='chain')return this.pieces(n).every(Boolean);
+    if(k==='gate'){
+      const ps=this.pieces(n[2]);
+      return n[1]==='and'?ps.every(Boolean):n[1]==='or'?ps.some(Boolean):ps.filter(Boolean).length%2===1;
+    }
+    if(k==='gatefn'){
+      if(!n[2].length)throw this.e(n[1].toUpperCase()+'( ) ต้องมีอย่างน้อย 1 ค่า',n[3]);
+      const vs=n[2].map(a=>truthy(this.ev(a)));
+      return n[1]==='and'?vs.every(Boolean):n[1]==='or'?vs.some(Boolean):vs.filter(Boolean).length%2===1;
+    }
+    if(k==='call')return this.call(n);
+    if(k==='ucall')return this.ucall(n);
+    throw this.e('นิพจน์ที่ไม่รู้จัก');
+  }
+  ucall(n){
+    const name=n[1],args=n[2],t=n[3];
+    if(!(name in this.funcs))throw this.e("ไม่พบชุดคำสั่ง '"+name+"' (ต้องประกาศด้วย Def "+name+" (...) { ... } ก่อน)",t);
+    const f=this.funcs[name];
+    if(args.length!==f[0].length)throw this.e('ชุดคำสั่ง '+name+' รับ '+f[0].length+' ค่า แต่ใส่มา '+args.length+' ค่า',t);
+    const vals=args.map(a=>this.ev(a));
+    if(this.depth>=100)throw this.e('เรียกชุดคำสั่งซ้อนกันลึกเกิน 100 ชั้น (ชุดคำสั่งเรียกตัวเองไม่จบหรือเปล่า?)',t);
+    const saved=this.locals;
+    this.locals=Object.create(null);
+    f[0].forEach((p,i)=>{this.locals[p]=vals[i];});
+    this.depth++;
+    try{this.block(f[1]);return '';}
+    catch(r){if(r instanceof RetSig)return r.value;throw r;}
+    finally{this.locals=saved;this.depth--;}
+  }
+  pieces(n){
+    if(n[0]!=='chain')return [truthy(this.ev(n))];
+    const vals=n[1].map(i=>this.ev(i)),out=[];
+    n[2].forEach((op,j)=>{const r=equal(vals[j],vals[j+1]);out.push(op==='EQ'?r:!r);});
+    return out;
+  }
+  arith(op,a,b,t){
+    if(Array.isArray(a)||Array.isArray(b))throw this.e('คำนวณกับชุดค่าหลายค่าโดยตรงไม่ได้ ให้แยกก่อนด้วย A, B = ...;',t);
+    if(op==='+'&&(typeof a==='string'||typeof b==='string'))return fmt(a)+fmt(b);
+    if(typeof a==='string'||typeof b==='string')throw this.e("ใช้ '"+op+"' กับข้อความไม่ได้ (ข้อความใช้ได้เฉพาะ + เพื่อต่อกัน)",t);
+    a=+a;b=+b;
+    if(op==='+')return a+b;
+    if(op==='-')return a-b;
+    if(op==='*')return a*b;
+    if(b===0)throw this.e('หารด้วยศูนย์ไม่ได้',t);
+    return a/b;
+  }
+  binText(v,t,label){
+    if(typeof v==='boolean')return v?'1':'0';
+    let s;
+    if(typeof v==='number'&&Number.isInteger(v)&&v>=0)s=String(v);
+    else if(typeof v==='string')s=v.trim();
+    else s=fmt(v);
+    if(!s||!/^[01]+$/.test(s))throw this.e(label+": '"+fmt(v)+"' ไม่ใช่เลขฐานสอง (ต้องมีแต่ 0 กับ 1) — ถ้าเป็นเลขฐาน 10 ให้แปลงก่อนด้วย Dty() เช่น Bits(Dty(5), 4)",t);
+    return s;
+  }
+  bitfn(name,args,t){
+    const label=name==='bit'?'Bit':'Bits';
+    const vals=args.map(a=>this.ev(a));
+    if(name==='bit'&&vals.length===1){
+      const v=vals[0];
+      if(typeof v==='string'){
+        if(v.trim()==='0'||v.trim()==='1')return parseInt(v,10);
+        throw this.e("Bit: '"+v+"' แปลงเป็นบิตไม่ได้ (ต้องเป็น 0 หรือ 1)",t);
+      }
+      if(Array.isArray(v))throw this.e('Bit ใช้กับชุดค่าหลายค่าไม่ได้',t);
+      return truthy(v)?1:0;
+    }
+    if(name==='bit'&&vals.length===2){
+      const s=this.binText(vals[0],t,label),i=vals[1];
+      if(typeof i!=='number'||!Number.isInteger(i)||i<0)throw this.e('Bit: ตำแหน่งบิตต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป (0 = บิตขวาสุด)',t);
+      return i<s.length?parseInt(s[s.length-1-i],10):0;
+    }
+    if(name==='bits'&&(vals.length===1||vals.length===2)){
+      let s=this.binText(vals[0],t,label);
+      if(vals.length===2){
+        const w=vals[1];
+        if(typeof w!=='number'||!Number.isInteger(w)||w<1||w>64)throw this.e('Bits: ความกว้างต้องเป็นจำนวนเต็ม 1 ถึง 64',t);
+        s=s.padStart(w,'0');
+      }
+      return s.split('').map(ch=>parseInt(ch,10));
+    }
+    throw this.e(name==='bit'?'Bit ใช้ได้แบบ Bit(x) หรือ Bit(x, ตำแหน่ง)':'Bits ใช้ได้แบบ Bits(x) หรือ Bits(x, ความกว้าง)',t);
+  }
+  call(n){
+    const name=n[1],args=n[2],t=n[3];
+    const label={ipt:'Ipt',dy:'Dy',btd:'BtD',dty:'Dty',cr:'Cr',not:'NOT',bit:'Bit',bits:'Bits'}[name];
+    if(name==='bit'||name==='bits')return this.bitfn(name,args,t);
+    if(name==='dy'){
+      const vals=args.map(a=>this.ev(a));
+      this.push(vals.map(fmt).join(' '));
+      return vals.length?vals[vals.length-1]:'';
+    }
+    if(name==='ipt'){
+      if(args.length>1)throw this.e('Ipt รับข้อความถามได้อย่างมาก 1 ค่า เช่น Ipt("ชื่อ: ")',t);
+      const prompt=args.length?fmt(this.ev(args[0])):'';
+      if(!this.inp.length)throw this.e('ไม่มีข้อมูลให้ Ipt รับแล้ว — เติมค่าในช่องข้อมูลนำเข้า (บรรทัดละค่า)',t);
+      const text=this.inp.shift().trim();
+      if(args.length)this.push(prompt+text);
+      if(text.length>1&&/^\d+$/.test(text)&&text[0]==='0')return text;
+      if(/^[+-]?\d+$/.test(text))return parseInt(text,10);
+      if(/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(text))return parseFloat(text);
+      return text;
+    }
+    if(args.length!==1)throw this.e(label+' ต้องมีค่าในวงเล็บ 1 ค่า เช่น '+label+'(5)',t);
+    let v=this.ev(args[0]);
+    if(Array.isArray(v))throw this.e(label+' ใช้กับชุดค่าหลายค่าไม่ได้ ให้แยกก่อนด้วย A, B = ...;',t);
+    if(name==='not')return !truthy(v);
+    if(name==='cr')return typeof v==='string';
+    if(name==='btd'){
+      if(typeof v==='boolean')return +v;
+      if(typeof v==='number')return v;
+      const s=v.trim();
+      const m=/^(-?)0([xob])([0-9a-f]+)$/i.exec(s);
+      if(m){
+        const base={x:16,o:8,b:2}[m[2].toLowerCase()];
+        const ok=base===2?/^[01]+$/:base===8?/^[0-7]+$/:/^[0-9a-f]+$/i;
+        if(ok.test(m[3]))return (m[1]?-1:1)*parseInt(m[3],base);
+      }else if(/^-?[01]+$/.test(s))return parseInt(s,2);
+      throw this.e("'"+v+"' ไม่ใช่เลขฐานสองที่ถูกต้อง (ต้องมีแต่ 0 กับ 1 เช่น BtD(\"1010\"))",t);
+    }
+    if(name==='dty'){
+      if(typeof v==='string'){
+        if(!/^\s*-?\d+\s*$/.test(v))throw this.e("Dty แปลงข้อความ '"+v+"' ไม่ได้ (ต้องเป็นจำนวนเต็มฐาน 10)",t);
+        v=parseInt(v,10);
+      }
+      if(typeof v==='boolean')v=+v;
+      if(!Number.isInteger(v))throw this.e('Dty แปลงได้เฉพาะจำนวนเต็ม ไม่รองรับทศนิยม',t);
+      return v.toString(2);
+    }
+  }
+}
+function runProg(src,inputs){
+  const it=new I(inputs||[]);let err=null;
+  try{it.run(src);}
+  catch(e){
+    if(e instanceof BLErr)err=e;
+    else if(e instanceof RangeError)err=new BLErr('นิพจน์หรือบล็อกซ้อนกันลึกเกินไป');
+    else throw e;
+  }
+  return {out:it.out,err};
+}
+
+window.RunbitRun = function (src, inputs) {
+  var r = runProg(String(src), inputs || []);
+  var res = { out: r.out.join('\n'), err: null };
+  if (r.err) {
+    var e = r.err;
+    var where = e.line ? ' (บรรทัด ' + e.line + ', ตำแหน่งที่ ' + e.col + ')' : '';
+    var t = '✖ ข้อผิดพลาด' + where + ': ' + e.msg;
+    if (e.line) {
+      var lines = String(src).split('\n');
+      if (e.line >= 1 && e.line <= lines.length) t += '\n  ' + lines[e.line - 1] + '\n  ' + ' '.repeat(Math.max(0, e.col - 1)) + '^';
+    }
+    res.err = t;
+  }
+  return res;
+};
+window.RunbitShow = function (box, res) {
+  box.textContent = '';
+  if (res.out) box.appendChild(document.createTextNode(res.out));
+  if (res.err) {
+    var s = document.createElement('span'); s.className = 'err';
+    s.textContent = (res.out ? '\n' : '') + res.err; box.appendChild(s);
+  } else if (!res.out) {
+    var h = document.createElement('span'); h.className = 'hint';
+    h.textContent = '(ทำงานเสร็จ ไม่มีผลลัพธ์ ใช้ Dy เพื่อแสดงผล)'; box.appendChild(h);
+  }
+};
+})();
+</script>
+<script>
+(function () {
+  var S = { db: null, user: null, me: null, uid: null, canWrite: null, isOwner: false,
+            projects: [], posts: [], got: { p: false, q: false }, names: {}, failed: false, made: null, run: null, subscribed: false };
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function fmtTime(ts) { try { return new Date(ts).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; } }
+  function who(id) { var p = S.names[id]; return (p && p.name) || 'สมาชิก'; }
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function clone(o) { return JSON.parse(JSON.stringify(o || {})); }
+  function setMsg(id, t) { $(id).textContent = t; }
+  function errText(e) {
+    var c = e && e.code;
+    if (c === 'quota_exceeded') return 'พื้นที่เก็บข้อมูลเต็มแล้ว ลบรายการเก่าก่อน';
+    if (c === 'invalid_argument') return 'บัญชีนี้ไม่มีสิทธิ์เขียนข้อมูลในหน้านี้';
+    return 'บันทึกไม่สำเร็จ ลองอีกครั้ง';
+  }
+  function canPost() { return !!(S.db && S.uid && S.canWrite !== false); }
+  function canDelete(authorId) { return canPost() && (authorId === S.uid || S.isOwner); }
+  function routePid() { var m = /^p-([a-z0-9]+)$/.exec(location.hash.slice(1)); return m ? m[1] : null; }
+  function findProject(pid) {
+    for (var i = 0; i < S.projects.length; i++) if (S.projects[i].pid === pid) return S.projects[i];
+    return S.made && S.made.pid === pid ? S.made : null;
+  }
+
+  async function addItem(coll, key, item) {
+    var ref = S.db.doc(coll + '/' + S.uid);
+    var snap = await ref.get();
+    var d = snap.exists ? clone(snap.data()) : {};
+    if (!d.items) d.items = {};
+    d.items[key] = item;
+    await ref.set(d);
+  }
+  async function removeItem(coll, authorId, key) {
+    var ref = S.db.doc(coll + '/' + authorId);
+    var snap = await ref.get();
+    if (!snap.exists) return;
+    var d = clone(snap.data());
+    if (d.items) delete d.items[key];
+    await ref.set(d);
+  }
+
+  function delBtn(label, action) {
+    var b = el('button', 'ghost', label); b.type = 'button';
+    var armed = false, timer = null;
+    b.addEventListener('click', function () {
+      if (!armed) {
+        armed = true; b.textContent = 'กดอีกครั้งเพื่อลบ';
+        timer = setTimeout(function () { armed = false; b.textContent = label; }, 4000);
+        return;
+      }
+      clearTimeout(timer); b.disabled = true;
+      action().catch(function () { b.disabled = false; armed = false; b.textContent = 'ลบไม่สำเร็จ ลองใหม่'; });
+    });
+    return b;
+  }
+
+  function renderAccount() {
+    var a = $('account'); a.textContent = '';
+    var acts = $('signin-actions');
+    acts.hidden = !!(S.db && S.user && S.uid);
+    if (!S.db || !S.user) {
+      a.appendChild(el('p', 'muted', 'ยังไม่ได้ลงชื่อเข้าใช้ ลงชื่อเข้าใช้บัญชี Claude ที่ได้รับสิทธิ์เปิดหน้านี้ แล้วเปิดหน้านี้จาก claude.ai อีกครั้ง ถ้าเปิดจากเว็บอื่น (เช่น GitHub Pages) ส่วนชุมชนจะไม่ทำงาน แต่ส่วนเขียนโค้ดใช้ได้ปกติ'));
+      return;
+    }
+    if (!S.uid) {
+      a.appendChild(el('p', 'muted', 'ยังไม่ทราบตัวตนของคุณในหน้านี้ จึงโพสต์ไม่ได้ ดูโปรเจกต์ได้อย่างเดียว'));
+      return;
+    }
+    var row = el('div', 'who');
+    var url = S.me && S.me.avatarUrl;
+    if (url && /^(https:|data:image\/)/.test(url)) { var img = el('img'); img.src = url; img.alt = ''; row.appendChild(img); }
+    row.appendChild(el('b', null, (S.me && S.me.name) || 'บัญชีของคุณ'));
+    row.appendChild(el('span', 'chip', 'ลงชื่อแล้ว'));
+    if (S.isOwner) row.appendChild(el('span', 'chip', 'เจ้าของหน้านี้'));
+    a.appendChild(row);
+    var st = el('p', 'muted', S.canWrite === false
+      ? 'ดูได้อย่างเดียว ขอสิทธิ์ผู้ร่วมแก้ไขจากเจ้าของหน้านี้เพื่อสร้างโปรเจกต์และโพสต์'
+      : 'สร้างโปรเจกต์และโพสต์ในหน้าพูดคุยได้');
+    st.style.marginTop = '8px'; a.appendChild(st);
+  }
+
+  function renderList() {
+    var box = $('plist'); box.textContent = '';
+    if (!S.db) { box.appendChild(el('p', 'muted', 'ลงชื่อเข้าใช้ก่อน (ดูส่วนลงชื่อเข้าใช้ด้านบน) จึงจะเห็นและสร้างโปรเจกต์ได้')); return; }
+    if (!S.got.p) { box.appendChild(el('p', 'muted', S.failed ? 'ยังเชื่อมต่อข้อมูลไม่ได้ ลองรีเฟรชหน้านี้' : 'กำลังโหลด…')); return; }
+    if (!S.projects.length) { box.appendChild(el('p', 'muted', 'ยังไม่มีโปรเจกต์ มาสร้างโปรเจกต์แรกกัน')); return; }
+    S.projects.forEach(function (p) {
+      var row = el('div', 'prow');
+      var a = el('a', 'ptitle', p.title || '(ไม่มีชื่อ)'); a.href = '#p-' + p.pid; row.appendChild(a);
+      var n = S.posts.filter(function (x) { return x.project === p.pid; }).length;
+      row.appendChild(el('p', 'meta', who(p.uid) + ' · ' + fmtTime(p.ts) + ' · พูดคุย ' + n + ' ข้อความ'));
+      if (p.desc) row.appendChild(el('p', 'pdesc', p.desc.length > 160 ? p.desc.slice(0, 160) + '…' : p.desc));
+      box.appendChild(row);
+    });
+  }
+
+  function runBox(p) {
+    var wrap = el('div', 'runbox');
+    var st = S.run && S.run.pid === p.pid ? S.run : null;
+    var inp = null;
+    if (/\bipt\b/i.test(p.code)) {
+      inp = el('textarea'); inp.rows = 2; inp.placeholder = 'ข้อมูลนำเข้าสำหรับ Ipt (บรรทัดละค่า)';
+      inp.setAttribute('aria-label', 'ข้อมูลนำเข้าสำหรับ Ipt'); inp.value = st ? st.inp : '';
+      inp.addEventListener('input', function () {
+        S.run = { pid: p.pid, res: S.run && S.run.pid === p.pid ? S.run.res : null, inp: inp.value };
+      });
+      wrap.appendChild(inp);
+    }
+    var row = el('div', 'row');
+    var go = el('button', null, 'รันโค้ดนี้'); go.type = 'button';
+    var edit = el('button', 'ghost', 'เอาไปแก้ในตัวแก้โค้ด'); edit.type = 'button';
+    row.appendChild(go); row.appendChild(edit); wrap.appendChild(row);
+    var out = el('pre', 'out'); out.hidden = !(st && st.res); wrap.appendChild(out);
+    if (st && st.res && window.RunbitShow) window.RunbitShow(out, st.res);
+    go.addEventListener('click', function () {
+      out.hidden = false;
+      if (!window.RunbitRun) { out.textContent = 'ตัวรันโค้ดโหลดไม่สำเร็จ ลองรีเฟรชหน้านี้'; return; }
+      var lines = inp && inp.value ? inp.value.replace(/\n+$/, '').split('\n') : [];
+      var res = window.RunbitRun(p.code, lines);
+      S.run = { pid: p.pid, res: res, inp: inp ? inp.value : '' };
+      window.RunbitShow(out, res);
+    });
+    edit.addEventListener('click', function () {
+      var c = $('pgcode'), i = $('pginp');
+      c.value = p.code; c.dispatchEvent(new Event('input'));
+      i.value = inp ? inp.value : ''; i.dispatchEvent(new Event('input'));
+      location.hash = 'play';
+    });
+    return wrap;
+  }
+
+  function renderProject(pid) {
+    var head = $('pvhead'), box = $('pvposts');
+    head.textContent = ''; box.textContent = '';
+    var p = findProject(pid);
+    if (!p) {
+      head.appendChild(el('p', 'muted', !S.db ? 'ต้องลงชื่อเข้าใช้เพื่อดูโปรเจกต์นี้' : (S.got.p ? 'ไม่พบโปรเจกต์นี้ อาจถูกลบไปแล้ว' : 'กำลังโหลด…')));
+      $('qform').hidden = true; $('qnote').hidden = true;
+      return;
+    }
+    head.appendChild(el('h2', null, p.title || '(ไม่มีชื่อ)'));
+    head.appendChild(el('p', 'meta', who(p.uid) + ' · ' + fmtTime(p.ts)));
+    if (p.desc) head.appendChild(el('p', 'pdesc', p.desc));
+    if (p.code) { var pre = el('pre'); pre.appendChild(el('code', null, p.code)); head.appendChild(pre); head.appendChild(runBox(p)); }
+    if (canDelete(p.uid)) {
+      var wrap = el('p'); wrap.style.marginTop = '14px';
+      wrap.appendChild(delBtn('ลบโปรเจกต์นี้', function () {
+        return removeItem('projects', p.uid, p.pid).then(function () { S.made = null; location.hash = 'community'; });
+      }));
+      head.appendChild(wrap);
+    }
+    var list = S.posts.filter(function (x) { return x.project === pid; }).sort(function (a, b) { return a.ts - b.ts; });
+    if (!list.length) box.appendChild(el('p', 'muted', 'ยังไม่มีการพูดคุย เริ่มด้วยไอเดียหรือปัญหาแรกได้เลย'));
+    list.forEach(function (x) {
+      var post = el('div', 'post'), top = el('div', 'top');
+      top.appendChild(el('span', 'chip' + (x.kind === 'problem' ? ' problem' : ''), x.kind === 'problem' ? 'ปัญหา' : 'ไอเดีย'));
+      top.appendChild(el('b', null, who(x.uid)));
+      top.appendChild(el('span', null, fmtTime(x.ts)));
+      if (canDelete(x.uid)) top.appendChild(delBtn('ลบ', function () { return removeItem('posts', x.uid, x.mid); }));
+      post.appendChild(top);
+      post.appendChild(el('p', null, x.text));
+      box.appendChild(post);
+    });
+    $('qform').hidden = !canPost();
+    var note = $('qnote');
+    note.hidden = canPost();
+    if (!canPost()) note.textContent = 'ดูการพูดคุยได้อย่างเดียว ต้องลงชื่อเข้าใช้และมีสิทธิ์ผู้ร่วมแก้ไขจึงจะโพสต์ได้';
+  }
+
+  function render() {
+    renderAccount();
+    $('pform').hidden = !canPost();
+    renderList();
+    var pid = routePid();
+    if (pid) renderProject(pid);
+  }
+
+  function onRoute() {
+    var pid = routePid(), h = location.hash.slice(1);
+    $('listview').hidden = !!pid;
+    $('projview').hidden = !pid;
+    render();
+    if (pid) window.scrollTo(0, 0);
+    else if (h) { var t = document.getElementById(h); if (t) t.scrollIntoView(); }
+  }
+
+  function refreshNames() {
+    if (!S.user) return;
+    var seen = {}, ids = [];
+    S.projects.concat(S.posts).forEach(function (x) { if (!seen[x.uid]) { seen[x.uid] = 1; ids.push(x.uid); } });
+    if (!ids.length) return;
+    S.user.profiles(ids).then(function (ps) {
+      var changed = false;
+      ids.forEach(function (id) {
+        var p = ps[id];
+        if (p && (!S.names[id] || S.names[id].name !== p.name)) { S.names[id] = p; changed = true; }
+      });
+      if (changed) render();
+    });
+  }
+
+  function subscribe() {
+    setTimeout(function () { if (!(S.got.p && S.got.q)) { S.failed = true; render(); } }, 10000);
+    function fail() { S.failed = true; render(); }
+    S.db.collection('projects').onSnapshot(function (snap) {
+      var out = [];
+      snap.docs.forEach(function (d) {
+        var items = (d.data() || {}).items || {};
+        Object.keys(items).forEach(function (k) {
+          var it = items[k] || {};
+          out.push({ uid: d.id, pid: k, title: String(it.title || ''), desc: String(it.desc || ''), code: String(it.code || ''), ts: +it.ts || 0 });
+        });
+      });
+      out.sort(function (a, b) { return b.ts - a.ts; });
+      S.projects = out; S.got.p = true; S.failed = false;
+      render(); refreshNames();
+    }, fail);
+    S.db.collection('posts').onSnapshot(function (snap) {
+      var out = [];
+      snap.docs.forEach(function (d) {
+        var items = (d.data() || {}).items || {};
+        Object.keys(items).forEach(function (k) {
+          var it = items[k] || {};
+          out.push({ uid: d.id, mid: k, project: String(it.project || ''), kind: it.kind === 'problem' ? 'problem' : 'idea', text: String(it.text || ''), ts: +it.ts || 0 });
+        });
+      });
+      S.posts = out; S.got.q = true;
+      render(); refreshNames();
+    }, fail);
+  }
+
+  $('pform').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    if (!canPost()) return;
+    var title = $('ptitle').value.trim();
+    if (!title) { setMsg('pmsg', 'ใส่ชื่อโปรเจกต์ก่อน'); return; }
+    var btn = $('pbtn'); btn.disabled = true; setMsg('pmsg', 'กำลังบันทึก…');
+    var pid = newId();
+    var item = { title: title, desc: $('pdesc').value.trim(), code: $('pcode').value, ts: Date.now() };
+    try {
+      await addItem('projects', pid, item);
+      S.made = { uid: S.uid, pid: pid, title: item.title, desc: item.desc, code: item.code, ts: item.ts };
+      $('pform').reset(); setMsg('pmsg', '');
+      location.hash = 'p-' + pid;
+    } catch (e) { setMsg('pmsg', errText(e)); }
+    btn.disabled = false;
+  });
+
+  $('qform').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var pid = routePid();
+    if (!pid || !canPost()) return;
+    var text = $('qtext').value.trim();
+    if (!text) { setMsg('qmsg', 'พิมพ์ข้อความก่อน'); return; }
+    var kind = $('qform').querySelector('input[name="kind"]:checked').value === 'problem' ? 'problem' : 'idea';
+    var btn = $('qbtn'); btn.disabled = true; setMsg('qmsg', 'กำลังโพสต์…');
+    try {
+      await addItem('posts', newId(), { project: pid, kind: kind, text: text, ts: Date.now() });
+      $('qtext').value = ''; setMsg('qmsg', '');
+    } catch (e) { setMsg('qmsg', errText(e)); }
+    btn.disabled = false;
+  });
+
+  window.addEventListener('hashchange', onRoute);
+  onRoute();
+
+  async function connect() {
+    try {
+      if (window.claude && window.claude.use) {
+        if (!S.db) S.db = await window.claude.use('db');
+        if (!S.user) S.user = await window.claude.use('user');
+      }
+      if (S.user && !S.uid) {
+        S.me = await S.user.me();
+        S.uid = S.me.id;
+        S.isOwner = await S.user.isOwner();
+        S.canWrite = await S.user.can('data.write');
+      }
+    } catch (e) { /* ส่วนชุมชนปิดไว้ ส่วนเขียนโค้ดยังใช้ได้ปกติ */ }
+    render();
+    if (S.db && !S.subscribed) { S.subscribed = true; subscribe(); }
+  }
+
+  $('recheck').addEventListener('click', async function () {
+    var b = $('recheck'); b.disabled = true; setMsg('recheckmsg', 'กำลังตรวจสอบ…');
+    await connect();
+    b.disabled = false;
+    setMsg('recheckmsg', S.uid ? '' : 'ยังไม่พบการลงชื่อเข้าใช้ ถ้าเพิ่งลงชื่อเข้าใช้ ให้รีเฟรชหน้านี้');
+  });
+
+  connect();
+})();
+</script>
+<script>
+(function () {
+  var EX = [{"n": "คำนวณ", "c": "A = Dy (1+1);\nDy (A * 5 + 3); B = Dy (10 / 4); Dy (7 / 7);", "i": ""}, {"n": "เลขฐาน", "c": "N = Dty (13); Dy (N);\nDy (BtD (N)); Dy (BtD (B=4) + 1);\nDy (BtD (\"0b11\") * 2);", "i": ""}, {"n": "ลอจิกเกต", "c": "A = 5; B = 5;\nDy (A = B); Dy (A ≠ B); Dy (A =X 7); Dy (NOT (A = B));\nAND = (A = B) = (จริง) ≠ (เท็จ);\nXOR = A ≠ 3;\nDy (AND (จริง, เท็จ), OR (จริง, เท็จ));", "i": ""}, {"n": "Ipt + If", "c": "A = Ipt();\nIf (Cr(A)) { Dy (\"ข้อความ: \" + A); } Else { Dy (\"ตัวเลข x2 = \" + (A * 2)); }", "i": "สวัสดี"}, {"n": "Loop", "c": "S = 0;\nLoop (5) { S = S + _; Dy (\"รอบ \" + _ + \" = \" + Dty (_)); }\nDy (\"ผลรวม\", S);", "i": ""}, {"n": "ตัวบวก 4 บิต", "c": "Def FullAdder (A, B, C) {\n  X = XOR (A, B);\n  Ret (Bit (XOR (X, C)), Bit (OR (AND (A, B), AND (C, X))));\n}\nA3, A2, A1, A0 = Bits (Ipt (), 4);\nB3, B2, B1, B0 = Bits (Ipt (), 4);\nS0, C = FullAdder (A0, B0, 0);\nS1, C = FullAdder (A1, B1, C);\nS2, C = FullAdder (A2, B2, C);\nS3, C = FullAdder (A3, B3, C);\nDy (\"ผลบวก = \" + C + S3 + S2 + S1 + S0);", "i": "0101\n0011"}, {"n": "ลองทำผิด", "c": "A = 5\nDy (A);", "i": ""}];
+  function $(id) { return document.getElementById(id); }
+  var code = $('pgcode'), inp = $('pginp'), out = $('pgout'), msg = $('pgmsg');
+  var KEY = 'runbit-draft';
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ c: code.value, i: inp.value })); } catch (e) {} }
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (d && typeof d.c === 'string') { code.value = d.c; inp.value = typeof d.i === 'string' ? d.i : ''; return true; }
+    } catch (e) {}
+    return false;
+  }
+  function run() {
+    msg.textContent = '';
+    if (!window.RunbitRun) { out.textContent = 'ตัวรันโค้ดโหลดไม่สำเร็จ ลองรีเฟรชหน้านี้'; return; }
+    var lines = inp.value ? inp.value.replace(/\n+$/, '').split('\n') : [];
+    window.RunbitShow(out, window.RunbitRun(code.value, lines));
+  }
+  function setEx(i) { code.value = EX[i].c; inp.value = EX[i].i; save(); run(); }
+  $('pgrun').addEventListener('click', run);
+  $('pgclear').addEventListener('click', function () { out.textContent = ''; msg.textContent = ''; });
+  $('pgex').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]');
+    if (b) setEx(+b.getAttribute('data-i'));
+  });
+  $('pguse').addEventListener('click', function () {
+    var f = $('pform');
+    if (f.hidden) { msg.textContent = 'ลงชื่อเข้าใช้ก่อนจึงจะสร้างโปรเจกต์ได้ (ดูส่วนลงชื่อเข้าใช้ด้านบน)'; return; }
+    if (!code.value.trim()) { msg.textContent = 'เขียนโค้ดก่อน'; return; }
+    $('pcode').value = code.value;
+    msg.textContent = 'ส่งโค้ดไปที่ฟอร์มสร้างโปรเจกต์แล้ว';
+    $('ptitle').focus(); f.scrollIntoView({ block: 'center' });
+  });
+  code.addEventListener('input', save); inp.addEventListener('input', save);
+  code.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); } });
+  if (load()) run(); else setEx(0);
+})();
+</script>
+</body>
+</html>
