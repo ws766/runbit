@@ -144,8 +144,6 @@ button.ghost { background: transparent; color: var(--muted); border: 1px solid v
 </style>
 </head>
 <body>
-<div id="errbar" style="display:none;background:#c12a22;color:#fff;padding:8px 12px;font:14px monospace;white-space:pre-wrap"></div>
-<script>window.onerror=function(m,u,l){var b=document.getElementById('errbar');b.style.display='block';b.textContent='JS error: '+m+' (line '+l+')';};</script>
 
 <div class="wrap">
 <header class="top">
@@ -155,7 +153,7 @@ button.ghost { background: transparent; color: var(--muted); border: 1px solid v
     <a href="#community">พูดคุย</a>
     <a href="#gates">ประตูลอจิก</a>
     <a href="#adder">ตัวบวก 4 บิต</a>
-    <a href="#lists">Mr และ [X.0]</a>
+    <a href="#lists">mr และ [x.0]</a>
     <a href="#commands">คำสั่งทั้งหมด</a>
     <a href="#run">วิธีรัน</a>
   </nav>
@@ -167,28 +165,28 @@ button.ghost { background: transparent; color: var(--muted); border: 1px solid v
   <p class="lead">ภาษาโปรแกรมที่ต่อวงจรด้วยโค้ด ใช้ประตูลอจิกต่อกันเป็นคอมพิวเตอร์ได้ ไม่ต้องวางบล็อกเรดสโตนทีละชิ้น</p>
   <p class="by">ออกแบบโดย ปวริศ มากระจันทร์</p>
   <div class="demo">
-    <pre class="code"><code><span class="kw">Dy</span>(<span class="kw">AND</span>(1, 1), <span class="kw">AND</span>(1, 0));</code></pre>
+    <pre class="code"><code><span class="kw">dy</span>(<span class="kw">AND</span>(1, 1), <span class="kw">AND</span>(1, 0));</code></pre>
     <pre class="out"><code>จริง เท็จ</code></pre>
   </div>
 </div>
 
 <section id="try">
   <h2><small>▶</small>ลองเขียนรันบิตตรงนี้</h2>
-  <p class="muted">พิมพ์โค้ดในกล่อง แล้วกด “รันโค้ด” ผลลัพธ์จะขึ้นด้านล่างทันที ไม่ต้องติดตั้งอะไร</p>
+  <p class="muted">พิมพ์โค้ดในกล่อง แล้วกด “รันโค้ด” ผลลัพธ์จะขึ้นด้านล่างทันที (กติกา: <code>NOT</code>, <code>AND</code>, <code>OR</code>, <code>XOR</code> ใช้พิมพ์ใหญ่ทั้งหมด ส่วนคำสั่งและตัวแปรอื่นใช้พิมพ์เล็กทั้งหมด)</p>
   <label for="code">โค้ดรันบิต</label>
-  <textarea id="code" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">Def FullAdder (A, B, C) {
-  S = XOR(A, B, C);
-  Co = OR(AND(A, B), AND(C, XOR(A, B)));
-  Ret (S, Co);
+  <textarea id="code" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">def full_adder (a, b, c) {
+  s = XOR(a, b, c);
+  co = OR(AND(a, b), AND(c, XOR(a, b)));
+  ret (s, co);
 }
 
-S, Co = FullAdder(1, 1, 1);
-Dy("ผลรวม", S, "ตัวทด", Co);
+s, co = full_adder(1, 1, 1);
+dy("ผลรวม", s, "ตัวทด", co);
 
-L = Mr(1-5);
-Dy([L.0], [L.4]);
+l = mr(1-5);
+dy([l.0], [l.4]);
 </textarea>
-  <label for="inp">ข้อมูลที่ให้ Ipt รับ (ถ้ามี) — ใส่บรรทัดละ 1 ค่า</label>
+  <label for="inp">ข้อมูลที่ให้ ipt รับ (ถ้ามี) — ใส่บรรทัดละ 1 ค่า</label>
   <textarea id="inp" class="inp" spellcheck="false"></textarea>
   <div class="row">
     <button type="button" class="btn" id="runbtn">▶ รันโค้ด</button>
@@ -205,11 +203,11 @@ Dy([L.0], [L.4]);
 
 <section id="gates">
   <h2><small>01</small>ประตูลอจิก</h2>
-  <p>รันบิตมีประตูพื้นฐานครบ ค่า 1 คือมีสัญญาณ แสดงผลเป็น <b class="on-t">จริง</b> ค่า 0 คือไม่มีสัญญาณ แสดงผลเป็น <b class="off-t">เท็จ</b> เหมือนไฟเรดสโตนที่ติดหรือดับ</p>
+  <p>รันบิตมีประตูพื้นฐานครบ (ต้องเขียนเป็นตัวพิมพ์ใหญ่ทั้งหมด) ค่า 1 คือมีสัญญาณ แสดงผลเป็น <b class="on-t">จริง</b> ค่า 0 คือไม่มีสัญญาณ แสดงผลเป็น <b class="off-t">เท็จ</b> เหมือนไฟเรดสโตนที่ติดหรือดับ</p>
   <div class="two">
     <div class="tblwrap">
       <table>
-        <thead><tr><th class="n">A</th><th class="n">B</th><th>AND</th><th>OR</th><th>XOR</th></tr></thead>
+        <thead><tr><th class="n">a</th><th class="n">b</th><th>AND</th><th>OR</th><th>XOR</th></tr></thead>
         <tbody>
           <tr><td class="n">0</td><td class="n">0</td><td><span class="tv"><i class="dot off"></i><span class="off-t">เท็จ</span></span></td><td><span class="tv"><i class="dot off"></i><span class="off-t">เท็จ</span></span></td><td><span class="tv"><i class="dot off"></i><span class="off-t">เท็จ</span></span></td></tr>
           <tr><td class="n">0</td><td class="n">1</td><td><span class="tv"><i class="dot off"></i><span class="off-t">เท็จ</span></span></td><td><span class="tv"><i class="dot on"></i><span class="on-t">จริง</span></span></td><td><span class="tv"><i class="dot on"></i><span class="on-t">จริง</span></span></td></tr>
@@ -220,7 +218,7 @@ Dy([L.0], [L.4]);
     </div>
     <div>
       <p><b>AND</b> จริงเมื่อไฟมาครบทุกทาง<br><b>OR</b> จริงเมื่อมีไฟอย่างน้อยหนึ่งทาง<br><b>XOR</b> จริงเมื่อสองค่าต่างกัน<br><b>NOT</b> กลับค่า: NOT(0) ได้ <b class="on-t">จริง</b> และ NOT(1) ได้ <b class="off-t">เท็จ</b> เหมือนคบเพลิงเรดสโตน</p>
-      <pre class="code"><code><span class="kw">Dy</span>(<span class="kw">OR</span>(1, 0), <span class="kw">XOR</span>(1, 1), <span class="kw">NOT</span>(0));</code></pre>
+      <pre class="code"><code><span class="kw">dy</span>(<span class="kw">OR</span>(1, 0), <span class="kw">XOR</span>(1, 1), <span class="kw">NOT</span>(0));</code></pre>
       <pre class="out"><code>จริง เท็จ จริง</code></pre>
     </div>
   </div>
@@ -228,75 +226,75 @@ Dy([L.0], [L.4]);
 
 <section id="adder">
   <h2><small>02</small>ตัวบวก 4 บิต</h2>
-  <p>วงจรบวกหนึ่งบิตเขียนครั้งเดียวด้วย <code>Def</code> แล้วเรียกใช้สี่ครั้ง ส่งตัวทดต่อกันเหมือนต่อวงจรจริง รับเลข 0 ถึง 15 และเตือนเมื่อผลเกินสี่บิต</p>
+  <p>วงจรบวกหนึ่งบิตเขียนครั้งเดียวด้วย <code>def</code> แล้วเรียกใช้สี่ครั้ง ส่งตัวทดต่อกันเหมือนต่อวงจรจริง รับเลข 0 ถึง 15 และเตือนเมื่อผลเกินสี่บิต</p>
   <pre class="code"><code><span class="cm"># เครื่องบวก 4 บิต (ใส่เลข 0 ถึง 15)</span>
-<span class="kw">Def</span> FullAdder (A, B, C) {
-    S = <span class="kw">XOR</span>(A, B, C);
-    Co = <span class="kw">OR</span>(<span class="kw">AND</span>(A, B), <span class="kw">AND</span>(C, <span class="kw">XOR</span>(A, B)));
-    <span class="kw">Ret</span> (<span class="kw">Bit</span>(S), <span class="kw">Bit</span>(Co));
+<span class="kw">def</span> full_adder (a, b, c) {
+    s = <span class="kw">XOR</span>(a, b, c);
+    co = <span class="kw">OR</span>(<span class="kw">AND</span>(a, b), <span class="kw">AND</span>(c, <span class="kw">XOR</span>(a, b)));
+    <span class="kw">ret</span> (<span class="kw">bit</span>(s), <span class="kw">bit</span>(co));
 }
 
-N1 = <span class="kw">Ipt</span>("เลขตัวแรก (0-15): ");
-N2 = <span class="kw">Ipt</span>("เลขตัวที่สอง (0-15): ");
+n1 = <span class="kw">ipt</span>("เลขตัวแรก (0-15): ");
+n2 = <span class="kw">ipt</span>("เลขตัวที่สอง (0-15): ");
 
-X3, X2, X1, X0 = <span class="kw">Bits</span>(<span class="kw">Dty</span>(N1), 4);
-Y3, Y2, Y1, Y0 = <span class="kw">Bits</span>(<span class="kw">Dty</span>(N2), 4);
+x3, x2, x1, x0 = <span class="kw">bits</span>(<span class="kw">dty</span>(n1), 4);
+y3, y2, y1, y0 = <span class="kw">bits</span>(<span class="kw">dty</span>(n2), 4);
 
-S0, C0 = FullAdder(X0, Y0, 0);
-S1, C1 = FullAdder(X1, Y1, C0);
-S2, C2 = FullAdder(X2, Y2, C1);
-S3, C3 = FullAdder(X3, Y3, C2);
+s0, c0 = full_adder(x0, y0, 0);
+s1, c1 = full_adder(x1, y1, c0);
+s2, c2 = full_adder(x2, y2, c1);
+s3, c3 = full_adder(x3, y3, c2);
 
-<span class="kw">Dy</span>(N1, "+", N2, "=", <span class="kw">BtD</span>(C3 + "" + S3 + S2 + S1 + S0));
-<span class="kw">Dy</span>("ฐานสอง:", C3, S3, S2, S1, S0);
-<span class="kw">If</span> (C3 = 1) { <span class="kw">Dy</span>("ตัวทดล้น! ผลเกิน 4 บิต"); }</code></pre>
+<span class="kw">dy</span>(n1, "+", n2, "=", <span class="kw">btd</span>(c3 + "" + s3 + s2 + s1 + s0));
+<span class="kw">dy</span>("ฐานสอง:", c3, s3, s2, s1, s0);
+<span class="kw">if</span> (c3 = 1) { <span class="kw">dy</span>("ตัวทดล้น! ผลเกิน 4 บิต"); }</code></pre>
   <pre class="out"><code>เลขตัวแรก (0-15): 9
 เลขตัวที่สอง (0-15): 6
 9 + 6 = 15
 ฐานสอง: 0 1 1 1 1</code></pre>
-  <p class="muted" style="margin-top:14px">อยากได้แปดบิต เพิ่ม FullAdder อีกสี่ตัว และเปลี่ยน <code>Bits(..., 4)</code> เป็น <code>Bits(..., 8)</code></p>
+  <p class="muted" style="margin-top:14px">อยากได้แปดบิต เพิ่ม full_adder อีกสี่ตัว และเปลี่ยน <code>bits(..., 4)</code> เป็น <code>bits(..., 8)</code></p>
 </section>
 
 <section id="lists">
-  <h2><small>03</small>Mr และ [X.0]</h2>
-  <p><code>Mr</code> รวบรวมตัวเลขและตัวอักษรเป็นชุด เขียนช่วงด้วย <code>1-10</code> ได้ ส่วน <code>[X.0]</code> ดึงค่าตามตำแหน่ง นับจาก 0 จุดต้องติดกับชื่อตัวแปร</p>
-  <pre class="code"><code>L = <span class="kw">Mr</span>(1-10);
-<span class="kw">Dy</span>([L.0], [L.9]);
+  <h2><small>03</small>mr และ [x.0]</h2>
+  <p><code>mr</code> รวบรวมตัวเลขและตัวอักษรเป็นชุด เขียนช่วงด้วย <code>1-10</code> ได้ ส่วน <code>[x.0]</code> ดึงค่าตามตำแหน่ง นับจาก 0 จุดต้องติดกับชื่อตัวแปร</p>
+  <pre class="code"><code>l = <span class="kw">mr</span>(1-10);
+<span class="kw">dy</span>([l.0], [l.9]);
 
-M = <span class="kw">Mr</span>(7, "ก", "hi");
-<span class="kw">Dy</span>([M.1]);</code></pre>
+m = <span class="kw">mr</span>(7, "ก", "hi");
+<span class="kw">dy</span>([m.1]);</code></pre>
   <pre class="out"><code>1 10
 ก</code></pre>
-  <div class="note"><p class="muted" style="margin:0">เลขตรงๆ สองตัวคั่นด้วย <code>-</code> ถือเป็นช่วง เช่น <code>Mr(5-1)</code> ได้ 5 4 3 2 1 แต่ถ้าเขียนด้วยตัวแปร เช่น <code>Mr(A-B)</code> จะลบกันตามปกติ</p></div>
+  <div class="note"><p class="muted" style="margin:0">เลขตรงๆ สองตัวคั่นด้วย <code>-</code> ถือเป็นช่วง เช่น <code>mr(5-1)</code> ได้ 5 4 3 2 1 แต่ถ้าเขียนด้วยตัวแปร เช่น <code>mr(a-b)</code> จะลบกันตามปกติ</p></div>
 </section>
 
 <section id="commands">
   <h2><small>04</small>คำสั่งทั้งหมด</h2>
-  <p>ทุกคำสั่งปิดท้ายด้วย <code>;</code> ตัวพิมพ์เล็กหรือใหญ่ใช้ได้เหมือนกัน ข้อความอยู่ในเครื่องหมายคำพูด และ <code>#</code> ใช้เขียนคอมเมนต์</p>
+  <p>ทุกคำสั่งปิดท้ายด้วย <code>;</code> มีกติกาตัวพิมพ์ชัดเจนคือ <b><code>NOT</code>, <code>AND</code>, <code>OR</code>, <code>XOR</code> ต้องเป็นพิมพ์ใหญ่ทั้งหมด</b> ส่วนคำสั่ง ตัวแปร และชื่อฟังก์ชันอื่น ๆ <b>ต้องเป็นพิมพ์เล็กทั้งหมด</b> ข้อความอยู่ในเครื่องหมายคำพูด และ <code>#</code> ใช้เขียนคอมเมนต์</p>
   <div class="tblwrap">
     <table class="cmd">
       <thead><tr><th>คำสั่ง</th><th>ทำอะไร</th><th>ตัวอย่าง</th></tr></thead>
       <tbody>
-        <tr><td>Dy</td><td>แสดงผล</td><td>Dy("A คือ", A);</td></tr>
-        <tr><td>Ipt</td><td>รับค่าจากผู้ใช้</td><td>A = Ipt("ชื่อ: ");</td></tr>
-        <tr><td>Dty</td><td>เลขฐานสิบเป็นฐานสอง</td><td>Dty(10) → 1010</td></tr>
-        <tr><td>BtD</td><td>เลขฐานสองเป็นฐานสิบ</td><td>BtD("1010") → 10</td></tr>
-        <tr><td>Bits</td><td>แยกเป็นชุดบิต</td><td>Bits("0101") → 0 1 0 1</td></tr>
-        <tr><td>Bit</td><td>ดึงบิตที่ i นับจากขวา เริ่มที่ 0</td><td>Bit("0101", 0) → 1</td></tr>
-        <tr><td>Cr</td><td>เช็กว่าเป็นข้อความหรือไม่</td><td>Cr("a") → จริง</td></tr>
-        <tr><td>AND OR XOR</td><td>ประตูลอจิกสองทางขึ้นไป</td><td>AND(A, B)</td></tr>
-        <tr><td>NOT</td><td>กลับค่า</td><td>NOT(0) → จริง</td></tr>
-        <tr><td>If Else</td><td>เลือกทำตามเงื่อนไข</td><td>If (A = 1) { ... } Else { ... }</td></tr>
-        <tr><td>Loop</td><td>ทำซ้ำ n รอบ ตัว _ คือเลขรอบ เริ่มที่ 1</td><td>Loop (3) { Dy(_); }</td></tr>
-        <tr><td>Def Ret</td><td>สร้างชุดคำสั่งของตัวเอง ส่งค่ากลับได้หลายค่า</td><td>Def Double (N) { Ret (N * 2); }</td></tr>
-        <tr><td>Mr</td><td>รวบรวมเป็นชุด</td><td>Mr(1-10), Mr(7, "ก")</td></tr>
-        <tr><td>[X.0]</td><td>ดึงค่าตามตำแหน่งจากชุด</td><td>[L.0]</td></tr>
-        <tr><td>= ≠</td><td>เท่ากับ และไม่เท่ากับ (เขียน =X ก็ได้)</td><td>If (A ≠ B) { ... }</td></tr>
-        <tr><td>จริง เท็จ</td><td>ค่าตรรกะ เป็นคำสงวน</td><td>Dy(จริง);</td></tr>
+        <tr><td>dy</td><td>แสดงผล</td><td>dy("a คือ", a);</td></tr>
+        <tr><td>ipt</td><td>รับค่าจากผู้ใช้</td><td>a = ipt("ชื่อ: ");</td></tr>
+        <tr><td>dty</td><td>เลขฐานสิบเป็นฐานสอง</td><td>dty(10) → 1010</td></tr>
+        <tr><td>btd</td><td>เลขฐานสองเป็นฐานสิบ</td><td>btd("1010") → 10</td></tr>
+        <tr><td>bits</td><td>แยกเป็นชุดบิต</td><td>bits("0101") → 0 1 0 1</td></tr>
+        <tr><td>bit</td><td>ดึงบิตที่ i นับจากขวา เริ่มที่ 0</td><td>bit("0101", 0) → 1</td></tr>
+        <tr><td>cr</td><td>เช็กว่าเป็นข้อความหรือไม่</td><td>cr("a") → จริง</td></tr>
+        <tr><td>AND OR XOR</td><td>ประตูลอจิกสองทางขึ้นไป (พิมพ์ใหญ่เท่านั้น)</td><td>AND(a, b)</td></tr>
+        <tr><td>NOT</td><td>กลับค่า (พิมพ์ใหญ่เท่านั้น)</td><td>NOT(0) → จริง</td></tr>
+        <tr><td>if else</td><td>เลือกทำตามเงื่อนไข</td><td>if (a = 1) { ... } else { ... }</td></tr>
+        <tr><td>loop</td><td>ทำซ้ำ n รอบ ตัว _ คือเลขรอบ เริ่มที่ 1</td><td>loop (3) { dy(_); }</td></tr>
+        <tr><td>def ret</td><td>สร้างชุดคำสั่งของตัวเอง ส่งค่ากลับได้หลายค่า</td><td>def double (n) { ret (n * 2); }</td></tr>
+        <tr><td>mr</td><td>รวบรวมเป็นชุด</td><td>mr(1-10), mr(7, "ก")</td></tr>
+        <tr><td>[x.0]</td><td>ดึงค่าตามตำแหน่งจากชุด</td><td>[l.0]</td></tr>
+        <tr><td>= ≠</td><td>เท่ากับ และไม่เท่ากับ (เขียน =x ก็ได้)</td><td>if (a ≠ b) { ... }</td></tr>
+        <tr><td>จริง เท็จ</td><td>ค่าตรรกะ เป็นคำสงวน</td><td>dy(จริง);</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="muted" style="margin-top:14px">ข้อความเตือนข้อผิดพลาดเป็นภาษาไทย และชี้ตำแหน่งที่พลาดให้ เช่น ลืม <code>;</code> ท้ายบรรทัด</p>
+  <p class="muted" style="margin-top:14px">ข้อความเตือนข้อผิดพลาดเป็นภาษาไทย และชี้ตำแหน่งที่พลาดให้ เช่น ลืม <code>;</code> หรือใช้ตัวพิมพ์เล็ก-ใหญ่ผิดกติกา</p>
 </section>
 
 <section id="run">
@@ -304,7 +302,7 @@ M = <span class="kw">Mr</span>(7, "ก", "hi");
   <p>รันบิตเป็นไฟล์ Python ไฟล์เดียว ไม่ต้องติดตั้งอะไรเพิ่ม มี Python 3 ก็ใช้ได้เลย คัดลอกตัวแปลภาษาไปบันทึกเป็น <code>runbit.py</code> แล้วรันได้สามแบบ</p>
   <pre class="code"><code>python3 runbit.py                       <span class="cm"># โหมดพิมพ์ทีละบรรทัด</span>
 python3 runbit.py โปรแกรม.rbt            <span class="cm"># รันจากไฟล์</span>
-python3 runbit.py -c "Dy(1+1);"          <span class="cm"># รันโค้ดตรงๆ</span></code></pre>
+python3 runbit.py -c "dy(1+1);"          <span class="cm"># รันโค้ดตรงๆ</span></code></pre>
   <p style="margin-top:18px"><button type="button" id="copy">คัดลอกตัวแปลภาษา</button> <span id="copymsg" class="muted" role="status"></span></p>
   <details>
     <summary>ดูโค้ดตัวแปลภาษาทั้งหมด</summary>
@@ -316,7 +314,7 @@ Runbit - ภาษาโปรแกรมมิ่งที่เน้นค�
 วิธีใช้:
     python3 runbit.py                 เข้าโหมด REPL (พิมพ์ทีละบรรทัด)
     python3 runbit.py โปรแกรม.rbt     รันจากไฟล์
-    python3 runbit.py -c "Dy(1+1);"   รันโค้ดที่ให้มาตรง ๆ
+    python3 runbit.py -c "dy(1+1);"   รันโค้ดที่ให้มาตรง ๆ
 """
 import sys
 import unicodedata
@@ -332,7 +330,7 @@ class RunbitError(Exception):
 
 
 class ReturnSignal(Exception):
-    """ใช้ส่งค่ากลับจาก Ret ออกจากชุดคำสั่ง Def"""
+    """ใช้ส่งค่ากลับจาก ret ออกจากชุดคำสั่ง def"""
     def __init__(self, value):
         super().__init__()
         self.value = value
@@ -346,11 +344,27 @@ TRUE_W, FALSE_W = 'จริง', 'เท็จ'
 MAX_LOOP = 1_000_000
 
 
+UPPER_KW = ('and', 'or', 'xor', 'not')
+
+
+def _check_case(word, line, col):
+    """กติกาตัวพิมพ์: ประตูลอจิกพิมพ์ใหญ่ทั้งหมด นอกนั้นพิมพ์เล็กทั้งหมด"""
+    low = word.lower()
+    if low in KEYWORDS:
+        if low in UPPER_KW:
+            if word != low.upper():
+                raise RunbitError(f"ประตูลอจิกต้องเขียนเป็นพิมพ์ใหญ่ทั้งหมด: เปลี่ยน '{word}' เป็น '{low.upper()}'", line, col)
+        elif word != low:
+            raise RunbitError(f"คำสั่งต้องเขียนเป็นพิมพ์เล็กทั้งหมด: เปลี่ยน '{word}' เป็น '{low}'", line, col)
+    elif word != low:
+        raise RunbitError(f"ชื่อตัวแปรและชื่อชุดคำสั่งต้องเขียนเป็นพิมพ์เล็กทั้งหมด: เปลี่ยน '{word}' เป็น '{low}'", line, col)
+
+
 def fmt(v):
     """แปลงค่าเป็นข้อความสำหรับแสดงผล"""
     if v is None:
         return ''
-    if isinstance(v, (tuple, list)):         # ชุดค่าหลายค่า (จาก Ret / Bits / Mr)
+    if isinstance(v, (tuple, list)):         # ชุดค่าหลายค่า (จาก ret / bits / mr)
         return ' '.join(fmt(x) for x in v)
     if isinstance(v, bool):
         return TRUE_W if v else FALSE_W
@@ -467,20 +481,23 @@ def tokenize(src):
             j = i + 1
             while j &lt; n and (src[j].isalnum() or src[j] == '_' or _is_mark(src[j])):
                 j += 1
+            _check_case(src[i:j], line, col)
             toks.append(Tok('ID', src[i:j], line, col, j - ls + 1))
             i = j
             continue
 
         # เครื่องหมายเปรียบเทียบ
         if c == '=':
-            if i + 1 &lt; n and src[i + 1] == 'X':
+            if i + 1 &lt; n and src[i + 1] in 'xX':
                 k = i + 2
                 if not (k &lt; n and (src[k].isalnum() or src[k] == '_' or _is_mark(src[k]))):
                     while k &lt; n and src[k] in ' \t':
                         k += 1
-                    # =X เป็น "ไม่เท่ากับ" เมื่อด้านหลังมีค่าต่อท้าย
+                    # =x เป็น "ไม่เท่ากับ" เมื่อด้านหลังมีค่าต่อท้าย
                     if k &lt; n and (src[k].isalnum() or src[k] in '_"“”(.'):
-                        toks.append(Tok('NE', '=X', line, col, col + 2))
+                        if src[i + 1] == 'X':
+                            raise RunbitError("เครื่องหมายไม่เท่ากับต้องเขียน =x (พิมพ์เล็ก) หรือ ≠", line, col)
+                        toks.append(Tok('NE', '=x', line, col, col + 2))
                         i += 2
                         continue
             toks.append(Tok('EQ', '=', line, col, col + 1))
@@ -579,14 +596,14 @@ class Parser:
         if k == 'def':
             return self.parse_def()
         if k == 'else':
-            self.err("Else ต้องอยู่ต่อจากบล็อกของ If เท่านั้น")
+            self.err("else ต้องอยู่ต่อจากบล็อกของ if เท่านั้น")
         multi = None
         if c.kind == 'ID' and k is None and self.peek().kind == 'OP' and self.peek().value == ',':
             multi = self.try_multi_names()
         if k == 'ret':
             self.nxt()
             if not self.is_op('('):
-                self.err("หลัง Ret ต้องมีวงเล็บ เช่น Ret (S, C);")
+                self.err("หลัง ret ต้องมีวงเล็บ เช่น ret (S, C);")
             node = ('ret', self.parse_args(False), c)
         elif multi:
             names, eq_i = multi
@@ -630,9 +647,9 @@ class Parser:
         tok = self.nxt()
         name = self.cur()
         if not self._plain_name(name):
-            self.err("หลัง Def ต้องตามด้วยชื่อชุดคำสั่ง เช่น Def FullAdder (A, B, C) { ... }")
+            self.err("หลัง def ต้องตามด้วยชื่อชุดคำสั่ง เช่น def full_adder (A, B, C) { ... }")
         self.nxt()
-        self.expect_op('(', f"หลังชื่อ {name.value} ต้องมีวงเล็บรายชื่อค่าที่รับ เช่น Def {name.value} (A, B) {{ ... }}")
+        self.expect_op('(', f"หลังชื่อ {name.value} ต้องมีวงเล็บรายชื่อค่าที่รับ เช่น def {name.value} (A, B) {{ ... }}")
         params = []
         if self.is_op(')'):
             self.nxt()
@@ -640,7 +657,7 @@ class Parser:
             while True:
                 p = self.cur()
                 if not self._plain_name(p):
-                    self.err("ชื่อค่าที่รับในวงเล็บของ Def ต้องเป็นชื่อตัวแปร")
+                    self.err("ชื่อค่าที่รับในวงเล็บของ def ต้องเป็นชื่อตัวแปร")
                 if p.value in params:
                     self.err(f"ชื่อ '{p.value}' ซ้ำในรายการค่าที่รับ", p)
                 params.append(self.nxt().value)
@@ -650,7 +667,7 @@ class Parser:
                 if self.is_op(')'):
                     self.nxt()
                     break
-                self.err(f"ในวงเล็บของ Def ต้องคั่นด้วย , หรือปิดด้วย ) แต่เจอ {_desc(self.cur())}")
+                self.err(f"ในวงเล็บของ def ต้องคั่นด้วย , หรือปิดด้วย ) แต่เจอ {_desc(self.cur())}")
         body = self.parse_block()
         if self.is_op(';'):
             self.nxt()
@@ -658,9 +675,9 @@ class Parser:
 
     def parse_if(self):
         tok = self.nxt()
-        self.expect_op('(', "หลัง If ต้องมี ( เงื่อนไข ) เช่น If (A = B) { ... }")
+        self.expect_op('(', "หลัง if ต้องมี ( เงื่อนไข ) เช่น if (A = B) { ... }")
         cond = self.parse_expr()
-        self.expect_op(')', "ลืมปิดวงเล็บ ) ของเงื่อนไข If")
+        self.expect_op(')', "ลืมปิดวงเล็บ ) ของเงื่อนไข if")
         then, els = self.parse_block(), None
         if self.kw() == 'else':
             self.nxt()
@@ -671,9 +688,9 @@ class Parser:
 
     def parse_loop(self):
         tok = self.nxt()
-        self.expect_op('(', "หลัง Loop ต้องมี ( จำนวนรอบ ) เช่น Loop (3) { ... }")
+        self.expect_op('(', "หลัง loop ต้องมี ( จำนวนรอบ ) เช่น loop (3) { ... }")
         cnt = self.parse_expr()
-        self.expect_op(')', "ลืมปิดวงเล็บ ) ของจำนวนรอบ Loop")
+        self.expect_op(')', "ลืมปิดวงเล็บ ) ของจำนวนรอบ loop")
         body = self.parse_block()
         if self.is_op(';'):
             self.nxt()
@@ -740,7 +757,7 @@ class Parser:
                 self.err(f"ใช้ {c.value} ภายในนิพจน์ไม่ได้")
             if (k is None and c.value not in (TRUE_W, FALSE_W)
                     and self.peek().kind == 'OP' and self.peek().value == '('):
-                self.nxt()                  # เรียกชุดคำสั่งที่ตั้งชื่อด้วย Def
+                self.nxt()                  # เรียกชุดคำสั่งที่ตั้งชื่อด้วย def
                 return ('ucall', c.value, self.parse_args(False), c)
             self.nxt()
             if c.value == TRUE_W:
@@ -805,7 +822,7 @@ class Parser:
 class Interp:
     def __init__(self, repl=False):
         self.vars, self.repl = {}, repl
-        self.funcs = {}          # ชุดคำสั่งที่ประกาศด้วย Def
+        self.funcs = {}          # ชุดคำสั่งที่ประกาศด้วย def
         self.locals = None       # ตัวแปรภายในชุดคำสั่งที่กำลังทำงาน (None = ระดับบนสุด)
         self.depth = 0
 
@@ -823,7 +840,7 @@ class Interp:
     def run(self, src):
         try:
             prog = Parser(tokenize(src)).parse_program()
-            for st in prog:                     # ประกาศ Def ระดับบนสุดไว้ล่วงหน้า เรียกก่อนประกาศได้
+            for st in prog:                     # ประกาศ def ระดับบนสุดไว้ล่วงหน้า เรียกก่อนประกาศได้
                 if st[0] == 'def':
                     self.funcs[st[1]] = (st[2], st[3])
             self.exec_block(prog)
@@ -847,15 +864,15 @@ class Interp:
             names, v, tok = st[1], self.ev(st[2]), st[3]
             if not isinstance(v, tuple):
                 raise self.err(f"ฝั่งขวามี 1 ค่า แต่ตัวแปรมี {len(names)} ตัว "
-                               "(ฝั่งขวาต้องเป็นชุดคำสั่งที่ Ret หลายค่า หรือ Bits(...))", tok)
+                               "(ฝั่งขวาต้องเป็นชุดคำสั่งที่ ret หลายค่า หรือ bits(...))", tok)
             if len(v) != len(names):
-                hint = " (ถ้าใช้ Bits ลองใส่ความกว้าง เช่น Bits(x, 4))" if st[2][0] == 'call' and st[2][1] == 'bits' else ''
+                hint = " (ถ้าใช้ bits ลองใส่ความกว้าง เช่น bits(x, 4))" if st[2][0] == 'call' and st[2][1] == 'bits' else ''
                 raise self.err(f"ฝั่งขวาให้ {len(v)} ค่า แต่ตัวแปรมี {len(names)} ตัว{hint}", tok)
             for nm, val in zip(names, v):
                 self.put(nm, val)
         elif k == 'ret':
             if self.locals is None:
-                raise self.err("Ret ใช้ได้เฉพาะภายในบล็อก Def", st[2])
+                raise self.err("ret ใช้ได้เฉพาะภายในบล็อก def", st[2])
             vals = [self.ev(a) for a in st[1]]
             raise ReturnSignal('' if not vals else vals[0] if len(vals) == 1 else tuple(vals))
         elif k == 'expr':
@@ -872,10 +889,10 @@ class Interp:
         elif k == 'loop':
             n = self.ev(st[1])
             if isinstance(n, bool) or isinstance(n, str) or (isinstance(n, float) and not n.is_integer()):
-                raise self.err("จำนวนรอบของ Loop ต้องเป็นจำนวนเต็ม", st[3])
+                raise self.err("จำนวนรอบของ loop ต้องเป็นจำนวนเต็ม", st[3])
             n = int(n)
             if n &lt; 0:
-                raise self.err("จำนวนรอบของ Loop ต้องไม่ติดลบ", st[3])
+                raise self.err("จำนวนรอบของ loop ต้องไม่ติดลบ", st[3])
             if n &gt; MAX_LOOP:
                 raise self.err(f"จำนวนรอบมากเกินไป (สูงสุด {MAX_LOOP:,} รอบ)", st[3])
             for i in range(1, n + 1):
@@ -915,10 +932,10 @@ class Interp:
         if k == 'index':
             name, tok = n[1], n[3]
             if not self.known(name):
-                raise self.err(f"ตัวแปร '{name}' ยังไม่ได้กำหนดค่า (ต้องเขียน {name} = Mr(...); ก่อนใช้)", tok)
+                raise self.err(f"ตัวแปร '{name}' ยังไม่ได้กำหนดค่า (ต้องเขียน {name} = mr(...); ก่อนใช้)", tok)
             lst = self.lookup(name)
             if not isinstance(lst, list):
-                raise self.err(f"'{name}' ไม่ใช่ชุดที่สร้างด้วย Mr จึงใช้ [{name}.ตำแหน่ง] ไม่ได้", tok)
+                raise self.err(f"'{name}' ไม่ใช่ชุดที่สร้างด้วย mr จึงใช้ [{name}.ตำแหน่ง] ไม่ได้", tok)
             i = self.ev(n[2])
             if isinstance(i, bool) or not isinstance(i, int):
                 raise self.err("ตำแหน่งต้องเป็นจำนวนเต็ม (เริ่มนับที่ 0)", tok)
@@ -935,7 +952,7 @@ class Interp:
     def ucall(self, n):
         name, args, tok = n[1], n[2], n[3]
         if name not in self.funcs:
-            raise self.err(f"ไม่พบชุดคำสั่ง '{name}' (ต้องประกาศด้วย Def {name} (...) {{ ... }} ก่อน)", tok)
+            raise self.err(f"ไม่พบชุดคำสั่ง '{name}' (ต้องประกาศด้วย def {name} (...) {{ ... }} ก่อน)", tok)
         params, body = self.funcs[name]
         if len(args) != len(params):
             raise self.err(f"ชุดคำสั่ง {name} รับ {len(params)} ค่า แต่ใส่มา {len(args)} ค่า", tok)
@@ -946,7 +963,7 @@ class Interp:
         self.depth += 1
         try:
             self.exec_block(body)
-            return ''                           # ไม่มี Ret = ไม่ส่งค่ากลับ
+            return ''                           # ไม่มี ret = ไม่ส่งค่ากลับ
         except ReturnSignal as r:
             return r.value
         finally:
@@ -996,39 +1013,39 @@ class Interp:
             s = fmt(v)
         if not s or any(ch not in '01' for ch in s):
             raise self.err(f"{label}: '{fmt(v)}' ไม่ใช่เลขฐานสอง (ต้องมีแต่ 0 กับ 1) "
-                           "— ถ้าเป็นเลขฐาน 10 ให้แปลงก่อนด้วย Dty() เช่น Bits(Dty(5), 4)", tok)
+                           "— ถ้าเป็นเลขฐาน 10 ให้แปลงก่อนด้วย dty() เช่น bits(dty(5), 4)", tok)
         return s
 
     def bitfn(self, name, args, tok):
-        label = 'Bit' if name == 'bit' else 'Bits'
+        label = 'bit' if name == 'bit' else 'bits'
         vals = [self.ev(a) for a in args]
-        if name == 'bit' and len(vals) == 1:            # Bit(x) = แปลงค่าเป็น 0 หรือ 1
+        if name == 'bit' and len(vals) == 1:            # bit(x) = แปลงค่าเป็น 0 หรือ 1
             v = vals[0]
             if isinstance(v, str):
                 if v.strip() in ('0', '1'):
                     return int(v)
-                raise self.err(f"Bit: '{v}' แปลงเป็นบิตไม่ได้ (ต้องเป็น 0 หรือ 1)", tok)
+                raise self.err(f"bit: '{v}' แปลงเป็นบิตไม่ได้ (ต้องเป็น 0 หรือ 1)", tok)
             if isinstance(v, tuple):
-                raise self.err("Bit ใช้กับชุดค่าหลายค่าไม่ได้", tok)
+                raise self.err("bit ใช้กับชุดค่าหลายค่าไม่ได้", tok)
             return 1 if truthy(v) else 0
-        if name == 'bit' and len(vals) == 2:            # Bit(x, i) = บิตที่ i นับจากขวา เริ่มที่ 0
+        if name == 'bit' and len(vals) == 2:            # bit(x, i) = บิตที่ i นับจากขวา เริ่มที่ 0
             s, i = self.bin_text(vals[0], tok, label), vals[1]
             if isinstance(i, bool) or not isinstance(i, int) or i &lt; 0:
-                raise self.err("Bit: ตำแหน่งบิตต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป (0 = บิตขวาสุด)", tok)
+                raise self.err("bit: ตำแหน่งบิตต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป (0 = บิตขวาสุด)", tok)
             return int(s[-1 - i]) if i &lt; len(s) else 0
-        if name == 'bits' and len(vals) in (1, 2):      # Bits(x) / Bits(x, n) = แยกเป็นชุดบิต
+        if name == 'bits' and len(vals) in (1, 2):      # bits(x) / bits(x, n) = แยกเป็นชุดบิต
             s = self.bin_text(vals[0], tok, label)
             if len(vals) == 2:
                 w = vals[1]
                 if isinstance(w, bool) or not isinstance(w, int) or not 1 &lt;= w &lt;= 64:
-                    raise self.err("Bits: ความกว้างต้องเป็นจำนวนเต็ม 1 ถึง 64", tok)
+                    raise self.err("bits: ความกว้างต้องเป็นจำนวนเต็ม 1 ถึง 64", tok)
                 s = s.zfill(w)
             return tuple(int(ch) for ch in s)
-        raise self.err("Bit ใช้ได้แบบ Bit(x) หรือ Bit(x, ตำแหน่ง)" if name == 'bit'
-                       else "Bits ใช้ได้แบบ Bits(x) หรือ Bits(x, ความกว้าง)", tok)
+        raise self.err("bit ใช้ได้แบบ bit(x) หรือ bit(x, ตำแหน่ง)" if name == 'bit'
+                       else "bits ใช้ได้แบบ bits(x) หรือ bits(x, ความกว้าง)", tok)
 
     def mrfn(self, args, tok):
-        """Mr(...) รวบรวมตัวเลขและข้อความเป็นชุด  เช่น Mr(1, 5, "ก")  หรือ Mr(1-10) = 1 ถึง 10"""
+        """mr(...) รวบรวมตัวเลขและข้อความเป็นชุด  เช่น mr(1, 5, "ก")  หรือ mr(1-10) = 1 ถึง 10"""
         out = []
         for a in args:
             # เลขตรงๆ สองตัวคั่นด้วย - เช่น 1-10 ถือเป็น "ช่วง" (10-1 นับถอยหลัง)
@@ -1042,16 +1059,16 @@ class Interp:
                 continue
             v = self.ev(a)
             if isinstance(v, (tuple, list)):
-                raise self.err("Mr ใส่ชุดซ้อนชุดไม่ได้ (รับได้เฉพาะตัวเลขกับข้อความ)", tok)
+                raise self.err("mr ใส่ชุดซ้อนชุดไม่ได้ (รับได้เฉพาะตัวเลขกับข้อความ)", tok)
             if isinstance(v, bool):
-                raise self.err("Mr รับเฉพาะตัวเลขกับข้อความ ถ้าเป็นจริง/เท็จ ให้แปลงด้วย Bit() ก่อน", tok)
+                raise self.err("mr รับเฉพาะตัวเลขกับข้อความ ถ้าเป็นจริง/เท็จ ให้แปลงด้วย bit() ก่อน", tok)
             out.append(v)
         return out
 
     def call(self, n):
         name, args, tok = n[1], n[2], n[3]
-        label = {'ipt': 'Ipt', 'dy': 'Dy', 'btd': 'BtD', 'dty': 'Dty', 'cr': 'Cr', 'not': 'NOT',
-                 'bit': 'Bit', 'bits': 'Bits', 'mr': 'Mr'}[name]
+        label = {'ipt': 'ipt', 'dy': 'dy', 'btd': 'btd', 'dty': 'dty', 'cr': 'cr', 'not': 'NOT',
+                 'bit': 'bit', 'bits': 'bits', 'mr': 'mr'}[name]
         if name in ('bit', 'bits'):
             return self.bitfn(name, args, tok)
         if name == 'mr':
@@ -1062,12 +1079,12 @@ class Interp:
             return vals[-1] if vals else ''
         if name == 'ipt':
             if len(args) &gt; 1:
-                raise self.err("Ipt รับข้อความถามได้อย่างมาก 1 ค่า เช่น Ipt(\"ชื่อ: \")", tok)
+                raise self.err("ipt รับข้อความถามได้อย่างมาก 1 ค่า เช่น ipt(\"ชื่อ: \")", tok)
             prompt = fmt(self.ev(args[0])) if args else ('? ' if sys.stdin.isatty() else '')
             try:
                 text = input(prompt).strip()
             except EOFError:
-                raise self.err("ไม่มีข้อมูลให้ Ipt รับแล้ว (ข้อมูลนำเข้าหมด)", tok)
+                raise self.err("ไม่มีข้อมูลให้ ipt รับแล้ว (ข้อมูลนำเข้าหมด)", tok)
             if len(text) &gt; 1 and text.isdigit() and text[0] == '0':
                 return text                 # เช่น 0101 เก็บเป็นข้อความ เพื่อไม่ให้ 0 นำหน้าหาย
             for conv in (int, float):
@@ -1096,16 +1113,16 @@ class Interp:
                     return int(t, 0)
                 return int(t, 2)
             except ValueError:
-                raise self.err(f"'{v}' ไม่ใช่เลขฐานสองที่ถูกต้อง (ต้องมีแต่ 0 กับ 1 เช่น BtD(\"1010\"))", tok)
+                raise self.err(f"'{v}' ไม่ใช่เลขฐานสองที่ถูกต้อง (ต้องมีแต่ 0 กับ 1 เช่น btd(\"1010\"))", tok)
         if name == 'dty':
             if isinstance(v, str):
                 try:
                     v = int(v.strip())
                 except ValueError:
-                    raise self.err(f"Dty แปลงข้อความ '{v}' ไม่ได้ (ต้องเป็นจำนวนเต็มฐาน 10)", tok)
+                    raise self.err(f"dty แปลงข้อความ '{v}' ไม่ได้ (ต้องเป็นจำนวนเต็มฐาน 10)", tok)
             if isinstance(v, float):
                 if not v.is_integer():
-                    raise self.err("Dty แปลงได้เฉพาะจำนวนเต็ม ไม่รองรับทศนิยม", tok)
+                    raise self.err("dty แปลงได้เฉพาะจำนวนเต็ม ไม่รองรับทศนิยม", tok)
                 v = int(v)
             return format(int(v), 'b')
 
@@ -1147,20 +1164,20 @@ def brace_depth(src):
 
 
 HELP = """\
-Runbit - คำสั่งเบื้องต้น
-  A = 5;                 กำหนดค่าตัวแปร        A = Dy (1+1);   แสดงผลและเก็บค่า
-  A = Ipt();             รับค่าจากผู้ใช้        Dy ("ข้อความ", A);
-  Dty(10)  -&gt;  "1010"    แปลงเป็นเลขฐาน 2      BtD("1010") -&gt; 10   แปลงเป็นเลขฐาน 10
-  Cr(A)                  เป็นข้อความ/ตัวอักขระหรือไม่
-  =  ≠  (หรือ =X)        เท่ากับ / ไม่เท่ากับ   จริง  เท็จ
-  NOT(x)   AND = (A = B)   OR = ...   XOR = ...   (หรือ AND(A, B))
-  If (เงื่อนไข) { ... } Else { ... }     Loop (n) { ... }   (ตัวแปร _ = เลขรอบ)
-  ชุดคำสั่งตั้งชื่อ:   Def FullAdder (A, B, C) { ...; Ret (S, Cout); }
-                       S, Co = FullAdder (1, 0, 1);      (ตัวแปรในชุดคำสั่งเป็นของชุดนั้น)
-  แยกบิต:             Bits ("0101")  -&gt;  0 1 0 1       A3, A2, A1, A0 = Bits (x, 4);
-                       Bit (x, 0) = บิตขวาสุด           Bit (จริง) = 1
-  รวบรวมเป็นชุด:     L = Mr (1, 5, "ก");   L = Mr (1-10);   (เลขสองตัวคั่นด้วย - = ช่วง 1 ถึง 10)
-  ดึงตามตำแหน่ง:     [L.0] = ตัวแรก   [L.1] = ตัวที่สอง ...   (นับจาก 0, จุดต้องติดชื่อตัวแปร)
+Runbit - คำสั่งเบื้องต้น   (ประตูลอจิกพิมพ์ใหญ่ทั้งหมด นอกนั้นพิมพ์เล็กทั้งหมด)
+  a = 5;                 กำหนดค่าตัวแปร        a = dy (1+1);   แสดงผลและเก็บค่า
+  a = ipt();             รับค่าจากผู้ใช้        dy ("ข้อความ", a);
+  dty(10)  -&gt;  "1010"    แปลงเป็นเลขฐาน 2      btd("1010") -&gt; 10   แปลงเป็นเลขฐาน 10
+  cr(a)                  เป็นข้อความ/ตัวอักขระหรือไม่
+  =  ≠  (หรือ =x)        เท่ากับ / ไม่เท่ากับ   จริง  เท็จ
+  NOT(x)   AND(a, b)   OR(a, b)   XOR(a, b)   (ประตูลอจิกต้องพิมพ์ใหญ่เท่านั้น)
+  if (เงื่อนไข) { ... } else { ... }     loop (n) { ... }   (ตัวแปร _ = เลขรอบ)
+  ชุดคำสั่งตั้งชื่อ:   def full_adder (a, b, c) { ...; ret (s, co); }
+                       s, co = full_adder (1, 0, 1);      (ตัวแปรในชุดคำสั่งเป็นของชุดนั้น)
+  แยกบิต:             bits ("0101")  -&gt;  0 1 0 1       a3, a2, a1, a0 = bits (x, 4);
+                       bit (x, 0) = บิตขวาสุด           bit (จริง) = 1
+  รวบรวมเป็นชุด:     l = mr (1, 5, "ก");   l = mr (1-10);   (เลขสองตัวคั่นด้วย - = ช่วง 1 ถึง 10)
+  ดึงตามตำแหน่ง:     [l.0] = ตัวแรก   [l.1] = ตัวที่สอง ...   (นับจาก 0, จุดต้องติดชื่อตัวแปร)
   คำสั่งพิเศษใน REPL:  help | vars | exit
 """
 
@@ -1278,7 +1295,859 @@ if __name__ == '__main__':
 })();
 </script>
 
-<script src="runbit_core.js"></script>
+<script>
+/* Runbit ตัวแปลภาษาเวอร์ชันรันในเบราว์เซอร์ (แปลงจาก runbit.py ให้ทำงานเหมือนกัน) */
+(function (root) {
+  'use strict';
+
+  class RunbitError extends Error {
+    constructor(msg, line, col) {
+      super(msg);
+      this.msg = msg;
+      this.line = line == null ? null : line;
+      this.col = col == null ? null : col;
+    }
+  }
+  class ReturnSignal { constructor(value) { this.value = value; } }
+  class Tuple { constructor(items) { this.items = items; } }
+
+  const KEYWORDS = new Set(['ipt', 'dy', 'btd', 'dty', 'cr', 'not', 'bit', 'bits',
+    'and', 'or', 'xor', 'if', 'else', 'loop', 'def', 'ret', 'mr']);
+  const UPPER_KW = ['and', 'or', 'xor', 'not'];
+  function checkCase(word, line, col) {
+    const low = word.toLowerCase();
+    if (KEYWORDS.has(low)) {
+      if (UPPER_KW.includes(low)) {
+        if (word !== low.toUpperCase()) throw new RunbitError(`ประตูลอจิกต้องเขียนเป็นพิมพ์ใหญ่ทั้งหมด: เปลี่ยน '${word}' เป็น '${low.toUpperCase()}'`, line, col);
+      } else if (word !== low) {
+        throw new RunbitError(`คำสั่งต้องเขียนเป็นพิมพ์เล็กทั้งหมด: เปลี่ยน '${word}' เป็น '${low}'`, line, col);
+      }
+    } else if (word !== low) {
+      throw new RunbitError(`ชื่อตัวแปรและชื่อชุดคำสั่งต้องเขียนเป็นพิมพ์เล็กทั้งหมด: เปลี่ยน '${word}' เป็น '${low}'`, line, col);
+    }
+  }
+
+
+  const GATES = ['and', 'or', 'xor'];
+  const FUNCS = ['ipt', 'dy', 'btd', 'dty', 'cr', 'not', 'bit', 'bits', 'mr'];
+  const TRUE_W = 'จริง', FALSE_W = 'เท็จ';
+  const MAX_LOOP = 1000000;
+
+  // ---------- ตัวช่วยเรื่องตัวอักษรและตัวเลข ----------
+  const RE_L = /^\p{L}$/u, RE_N = /^\p{N}$/u, RE_ND = /^\p{Nd}$/u, RE_M = /^\p{M}$/u;
+  const isAlpha = (c) => RE_L.test(c);
+  const isDigit = (c) => RE_ND.test(c);
+  const isAlnum = (c) => RE_L.test(c) || RE_N.test(c);
+  const isMark = (c) => RE_M.test(c);
+
+  function digitVal(ch) {
+    const cp = ch.codePointAt(0);
+    let s = cp;
+    while (s > 0 && RE_ND.test(String.fromCodePoint(s - 1))) s--;
+    return (cp - s) % 10;
+  }
+  function normDigits(str) {
+    let o = '';
+    for (const ch of str) {
+      if (ch >= '0' && ch <= '9') o += ch;
+      else if (RE_ND.test(ch)) o += String(digitVal(ch));
+      else o += ch;
+    }
+    return o;
+  }
+  // เหมือน int(text) ของ Python (คืน BigInt หรือ null)
+  function pyInt(text) {
+    let t = normDigits(text);
+    if (!/^[+-]?\d+(?:_\d+)*$/.test(t)) return null;
+    const neg = t[0] === '-';
+    t = t.replace(/^[+-]/, '').replace(/_/g, '');
+    const v = BigInt(t);
+    return neg ? -v : v;
+  }
+  // เหมือน float(text) ของ Python (คืน Number หรือ null)
+  function pyFloat(text) {
+    const t = normDigits(text);
+    if (/^[+-]?(inf|infinity|nan)$/i.test(t)) {
+      const low = t.replace(/^[+-]/, '').toLowerCase();
+      if (low === 'nan') return NaN;
+      return t[0] === '-' ? -Infinity : Infinity;
+    }
+    if (!/^[+-]?(?:\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[eE][+-]?\d+(?:_\d+)*)?$/.test(t)) return null;
+    return Number(t.replace(/_/g, ''));
+  }
+  function parseBase(digits, base) {
+    const d = normDigits(digits);
+    const re = base === 2 ? /^[01]+$/ : base === 8 ? /^[0-7]+$/ : /^[0-9a-fA-F]+$/;
+    if (!re.test(d)) return null;
+    return BigInt((base === 2 ? '0b' : base === 8 ? '0o' : '0x') + d);
+  }
+  // int(t, 0) / int(t, 2) ของ btd
+  function parseBtdText(t0) {
+    let t = t0.trim();
+    let neg = false;
+    if (t[0] === '+' || t[0] === '-') { neg = t[0] === '-'; t = t.slice(1); }
+    const low = t.toLowerCase();
+    let base = 2, body = t;
+    if (low.startsWith('0x') || low.startsWith('0o') || low.startsWith('0b')) {
+      base = { x: 16, o: 8, b: 2 }[low[1]];
+      body = t.slice(2);
+      if (body[0] === '_') body = body.slice(1);
+    }
+    const re = base === 2 ? /^[01]+(?:_[01]+)*$/ : base === 8 ? /^[0-7]+(?:_[0-7]+)*$/ : /^[0-9a-fA-F]+(?:_[0-9a-fA-F]+)*$/;
+    const nb = normDigits(body);
+    if (!re.test(nb)) return null;
+    const v = BigInt((base === 2 ? '0b' : base === 8 ? '0o' : '0x') + nb.replace(/_/g, ''));
+    return neg ? -v : v;
+  }
+
+  // ---------- ค่าและการแสดงผล ----------
+  function stripZeros(s) {
+    if (s.indexOf('.') >= 0) { s = s.replace(/0+$/, ''); s = s.replace(/\.$/, ''); }
+    return s;
+  }
+  function fmtG12(v) {
+    if (Number.isNaN(v)) return 'nan';
+    if (!Number.isFinite(v)) return v < 0 ? '-inf' : 'inf';
+    if (v === 0) return Object.is(v, -0) ? '-0' : '0';
+    const parts = v.toExponential(11).split('e');
+    const e = parseInt(parts[1], 10);
+    if (e < -4 || e >= 12) {
+      return stripZeros(parts[0]) + 'e' + (e < 0 ? '-' : '+') + String(Math.abs(e)).padStart(2, '0');
+    }
+    return stripZeros(v.toFixed(Math.max(0, 11 - e)));
+  }
+  function fmt(v) {
+    if (v === null || v === undefined) return '';
+    if (v instanceof Tuple) return v.items.map(fmt).join(' ');
+    if (Array.isArray(v)) return v.map(fmt).join(' ');
+    if (typeof v === 'boolean') return v ? TRUE_W : FALSE_W;
+    if (typeof v === 'bigint') return v.toString();
+    if (typeof v === 'number') {
+      if (Number.isInteger(v) && Math.abs(v) < 1e15) return String(v === 0 ? 0 : v);
+      return fmtG12(v);
+    }
+    return String(v);
+  }
+  function truthy(v) {
+    if (v === null || v === undefined) return false;
+    if (typeof v === 'string') return v.length > 0;
+    if (typeof v === 'bigint') return v !== 0n;
+    if (typeof v === 'number') return v !== 0;
+    if (typeof v === 'boolean') return v;
+    if (Array.isArray(v)) return v.length > 0;
+    if (v instanceof Tuple) return v.items.length > 0;
+    return true;
+  }
+  const isNum = (x) => typeof x === 'bigint' || typeof x === 'number' || typeof x === 'boolean';
+  function numEq(a, b) {
+    if (typeof a === 'boolean') a = a ? 1n : 0n;
+    if (typeof b === 'boolean') b = b ? 1n : 0n;
+    if (typeof a === 'bigint' && typeof b === 'bigint') return a === b;
+    return Number(a) === Number(b);
+  }
+  function equal(a, b) {
+    const as = typeof a === 'string', bs = typeof b === 'string';
+    if (as !== bs) return false;
+    if (as) return a === b;
+    if (isNum(a) && isNum(b)) return numEq(a, b);
+    if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => equal(x, b[i]));
+    if (a instanceof Tuple && b instanceof Tuple) return a.items.length === b.items.length && a.items.every((x, i) => equal(x, b.items[i]));
+    return false;
+  }
+  const isSeq = (v) => v instanceof Tuple || Array.isArray(v);
+
+  // ---------- Tokenizer ----------
+  function Tok(kind, value, line, col, ecol) { return { kind, value, line, col, ecol }; }
+
+  function tokenize(src) {
+    const S = Array.from(src), n = S.length;
+    const toks = [];
+    let i = 0, line = 1, ls = 0;
+    while (i < n) {
+      const c = S[i];
+      if (c === '\n') { line++; i++; ls = i; continue; }
+      if (c === ' ' || c === '\t' || c === '\r') { i++; continue; }
+      if (c === '#') { while (i < n && S[i] !== '\n') i++; continue; }
+      const col = i - ls + 1;
+
+      // จุดคั่นตำแหน่งในกล่อง [X.0] (จุดต้องติดหลังชื่อตัวแปร)
+      if (c === '.' && toks.length && toks[toks.length - 1].kind === 'ID' && i > 0
+          && !' \t\r\n'.includes(S[i - 1]) && i + 1 < n && (isAlnum(S[i + 1]) || S[i + 1] === '_')) {
+        toks.push(Tok('OP', '.', line, col, col + 1));
+        i++;
+        continue;
+      }
+
+      // ตัวเลข
+      if (isDigit(c) || (c === '.' && i + 1 < n && isDigit(S[i + 1]))) {
+        if (c === '0' && i + 1 < n && 'bBxXoO'.includes(S[i + 1])) {
+          const base = { b: 2, x: 16, o: 8 }[S[i + 1].toLowerCase()];
+          let k = i + 2;
+          while (k < n && isAlnum(S[k])) k++;
+          const val = parseBase(S.slice(i + 2, k).join(''), base);
+          if (val === null) throw new RunbitError(`เลขฐานไม่ถูกต้อง '${S.slice(i, k).join('')}'`, line, col);
+          toks.push(Tok('NUM', val, line, col, k - ls + 1));
+          i = k;
+          continue;
+        }
+        let j = i;
+        while (j < n && (isDigit(S[j]) || S[j] === '.')) j++;
+        const text = S.slice(i, j).join('');
+        const norm = normDigits(text);
+        let val;
+        if (text.includes('.')) {
+          if (!/^(?:\d+\.?\d*|\.\d+)$/.test(norm)) throw new RunbitError(`รูปแบบตัวเลขไม่ถูกต้อง '${text}'`, line, col);
+          val = Number(norm);
+        } else {
+          val = BigInt(norm);
+        }
+        if (j < n && (isAlpha(S[j]) || S[j] === '_')) {
+          throw new RunbitError('ตัวเลขติดกับตัวอักษร (ลืมเว้นวรรคหรือใส่เครื่องหมายหรือเปล่า?)', line, col);
+        }
+        toks.push(Tok('NUM', val, line, col, j - ls + 1));
+        i = j;
+        continue;
+      }
+
+      // ข้อความ "..."
+      if (c === '"' || c === '“' || c === '”') {
+        let j = i + 1;
+        const buf = [];
+        for (;;) {
+          if (j >= n || S[j] === '\n') throw new RunbitError('ข้อความไม่ได้ปิดด้วยเครื่องหมายคำพูด "', line, col);
+          const d = S[j];
+          if (d === '\\' && j + 1 < n) {
+            const e = S[j + 1];
+            const esc = { n: '\n', t: '\t', '"': '"', '\\': '\\' };
+            buf.push(Object.prototype.hasOwnProperty.call(esc, e) ? esc[e] : e);
+            j += 2;
+            continue;
+          }
+          if (d === '"' || d === '“' || d === '”') break;
+          buf.push(d);
+          j++;
+        }
+        toks.push(Tok('STR', buf.join(''), line, col, j - ls + 2));
+        i = j + 1;
+        continue;
+      }
+
+      // ชื่อ / คีย์เวิร์ด
+      if (isAlpha(c) || c === '_') {
+        let j = i + 1;
+        while (j < n && (isAlnum(S[j]) || S[j] === '_' || isMark(S[j]))) j++;
+        checkCase(S.slice(i, j).join(''), line, col);
+        toks.push(Tok('ID', S.slice(i, j).join(''), line, col, j - ls + 1));
+        i = j;
+        continue;
+      }
+
+      // เครื่องหมายเปรียบเทียบ
+      if (c === '=') {
+        if (i + 1 < n && (S[i + 1] === 'x' || S[i + 1] === 'X')) {
+          let k = i + 2;
+          if (!(k < n && (isAlnum(S[k]) || S[k] === '_' || isMark(S[k])))) {
+            while (k < n && (S[k] === ' ' || S[k] === '\t')) k++;
+            if (k < n && (isAlnum(S[k]) || '_"“”(.'.includes(S[k]))) {
+              if (S[i + 1] === 'X') throw new RunbitError('เครื่องหมายไม่เท่ากับต้องเขียน =x (พิมพ์เล็ก) หรือ ≠', line, col);
+              toks.push(Tok('NE', '=x', line, col, col + 2));
+              i += 2;
+              continue;
+            }
+          }
+        }
+        toks.push(Tok('EQ', '=', line, col, col + 1));
+        i++;
+        continue;
+      }
+      if (c === '≠') { toks.push(Tok('NE', '≠', line, col, col + 1)); i++; continue; }
+      if ('+-*/(){}[];,'.includes(c)) { toks.push(Tok('OP', c, line, col, col + 1)); i++; continue; }
+      throw new RunbitError(`ไม่รู้จักอักขระ '${c}'`, line, col);
+    }
+    toks.push(Tok('EOF', null, line, i - ls + 1, i - ls + 1));
+    return toks;
+  }
+
+  // ---------- Parser ----------
+  const _desc = (t) => (t.kind === 'EOF' ? 'จบโปรแกรม' : `'${t.value}'`);
+
+  class Parser {
+    constructor(toks) { this.t = toks; this.p = 0; }
+    cur() { return this.t[this.p]; }
+    peek(k = 1) { return this.t[Math.min(this.p + k, this.t.length - 1)]; }
+    nxt() { const tok = this.t[this.p]; if (tok.kind !== 'EOF') this.p++; return tok; }
+    kw(tok) {
+      tok = tok || this.cur();
+      if (tok.kind === 'ID' && KEYWORDS.has(tok.value.toLowerCase())) return tok.value.toLowerCase();
+      return null;
+    }
+    isOp(v) { const c = this.cur(); return c.kind === 'OP' && c.value === v; }
+    err(msg, tok) { tok = tok || this.cur(); throw new RunbitError(msg, tok.line, tok.col); }
+    expectOp(v, msg, tok) { if (!this.isOp(v)) this.err(msg, tok); return this.nxt(); }
+
+    parseProgram() {
+      const stmts = [];
+      while (this.cur().kind !== 'EOF') {
+        if (this.isOp(';')) { this.nxt(); continue; }
+        if (this.isOp('}')) this.err('มี } เกินมา โดยไม่มี { คู่กัน');
+        stmts.push(this.parseStmt());
+      }
+      return stmts;
+    }
+    parseBlock() {
+      const o = this.cur();
+      if (!this.isOp('{')) this.err(`ต้องมีบล็อก { ... } ต่อจากตรงนี้ แต่เจอ ${_desc(o)}`);
+      this.nxt();
+      const stmts = [];
+      while (!this.isOp('}')) {
+        if (this.cur().kind === 'EOF') this.err('ขาด } สำหรับปิดบล็อกที่เปิดไว้ตรงนี้', o);
+        if (this.isOp(';')) { this.nxt(); continue; }
+        stmts.push(this.parseStmt());
+      }
+      this.nxt();
+      return stmts;
+    }
+    parseStmt() {
+      const c = this.cur(), k = this.kw();
+      if (k === 'if') return this.parseIf();
+      if (k === 'loop') return this.parseLoop();
+      if (k === 'def') return this.parseDef();
+      if (k === 'else') this.err('else ต้องอยู่ต่อจากบล็อกของ if เท่านั้น');
+      let multi = null;
+      if (c.kind === 'ID' && k === null && this.peek().kind === 'OP' && this.peek().value === ',') multi = this.tryMultiNames();
+      let node;
+      if (k === 'ret') {
+        this.nxt();
+        if (!this.isOp('(')) this.err('หลัง ret ต้องมีวงเล็บ เช่น ret (S, C);');
+        node = ['ret', this.parseArgs(false), c];
+      } else if (multi) {
+        const names = multi[0], eqI = multi[1];
+        this.p = eqI + 1;
+        node = ['massign', names, this.parseExpr(), c];
+      } else if (c.kind === 'ID' && k === null && this.peek().kind === 'EQ') {
+        if (c.value === TRUE_W || c.value === FALSE_W) this.err(`'${c.value}' เป็นคำสงวน ใช้เป็นชื่อตัวแปรไม่ได้`);
+        this.nxt();
+        this.nxt();
+        node = ['assign', c.value, this.parseExpr(), c];
+      } else {
+        node = ['expr', this.parseExpr(), c];
+      }
+      if (this.isOp(';')) {
+        this.nxt();
+      } else {
+        const prev = this.p ? this.t[this.p - 1] : c;
+        throw new RunbitError('ขาดเครื่องหมาย ; ท้ายคำสั่ง', prev.line, prev.ecol);
+      }
+      return node;
+    }
+    plainName(t) { return t.kind === 'ID' && this.kw(t) === null && t.value !== TRUE_W && t.value !== FALSE_W; }
+    tryMultiNames() {
+      let j = this.p;
+      const names = [];
+      for (;;) {
+        const t = this.t[Math.min(j, this.t.length - 1)];
+        if (!this.plainName(t)) return null;
+        names.push(t.value);
+        const nx = this.t[Math.min(j + 1, this.t.length - 1)];
+        if (nx.kind === 'OP' && nx.value === ',') { j += 2; continue; }
+        if (nx.kind === 'EQ' && names.length >= 2) return [names, j + 1];
+        return null;
+      }
+    }
+    parseDef() {
+      const tok = this.nxt();
+      const name = this.cur();
+      if (!this.plainName(name)) this.err('หลัง def ต้องตามด้วยชื่อชุดคำสั่ง เช่น def full_adder (A, B, C) { ... }');
+      this.nxt();
+      this.expectOp('(', `หลังชื่อ ${name.value} ต้องมีวงเล็บรายชื่อค่าที่รับ เช่น def ${name.value} (A, B) { ... }`);
+      const params = [];
+      if (this.isOp(')')) {
+        this.nxt();
+      } else {
+        for (;;) {
+          const p = this.cur();
+          if (!this.plainName(p)) this.err('ชื่อค่าที่รับในวงเล็บของ def ต้องเป็นชื่อตัวแปร');
+          if (params.includes(p.value)) this.err(`ชื่อ '${p.value}' ซ้ำในรายการค่าที่รับ`, p);
+          params.push(this.nxt().value);
+          if (this.isOp(',')) { this.nxt(); continue; }
+          if (this.isOp(')')) { this.nxt(); break; }
+          this.err(`ในวงเล็บของ def ต้องคั่นด้วย , หรือปิดด้วย ) แต่เจอ ${_desc(this.cur())}`);
+        }
+      }
+      const body = this.parseBlock();
+      if (this.isOp(';')) this.nxt();
+      return ['def', name.value, params, body, tok];
+    }
+    parseIf() {
+      const tok = this.nxt();
+      this.expectOp('(', 'หลัง if ต้องมี ( เงื่อนไข ) เช่น if (A = B) { ... }');
+      const cond = this.parseExpr();
+      this.expectOp(')', 'ลืมปิดวงเล็บ ) ของเงื่อนไข if');
+      const then = this.parseBlock();
+      let els = null;
+      if (this.kw() === 'else') {
+        this.nxt();
+        els = this.kw() === 'if' ? [this.parseIf()] : this.parseBlock();
+      }
+      if (this.isOp(';')) this.nxt();
+      return ['if', cond, then, els, tok];
+    }
+    parseLoop() {
+      const tok = this.nxt();
+      this.expectOp('(', 'หลัง loop ต้องมี ( จำนวนรอบ ) เช่น loop (3) { ... }');
+      const cnt = this.parseExpr();
+      this.expectOp(')', 'ลืมปิดวงเล็บ ) ของจำนวนรอบ loop');
+      const body = this.parseBlock();
+      if (this.isOp(';')) this.nxt();
+      return ['loop', cnt, body, tok];
+    }
+    parseExpr() {
+      const k = this.kw();
+      if (GATES.includes(k)) {
+        const tok = this.nxt();
+        if (this.cur().kind === 'EQ') {
+          this.nxt();
+          return ['gate', k, this.parseChain(), tok];
+        }
+        if (this.isOp('(')) return ['gatefn', k, this.parseArgs(false), tok];
+        this.err(`หลัง ${tok.value} ต้องตามด้วย = (เช่น ${tok.value} = (A = B)) หรือ ( ) (เช่น ${tok.value}(A, B))`);
+      }
+      return this.parseChain();
+    }
+    parseChain() {
+      const first = this.cur();
+      const items = [this.parseArith()], ops = [];
+      while (this.cur().kind === 'EQ' || this.cur().kind === 'NE') {
+        ops.push(this.nxt().kind);
+        items.push(this.parseArith());
+      }
+      return ops.length === 0 ? items[0] : ['chain', items, ops, first];
+    }
+    parseArith() {
+      let left = this.parseTerm();
+      while (this.cur().kind === 'OP' && (this.cur().value === '+' || this.cur().value === '-')) {
+        const op = this.nxt();
+        left = ['bin', op.value, left, this.parseTerm(), op];
+      }
+      return left;
+    }
+    parseTerm() {
+      let left = this.parseUnary();
+      while (this.cur().kind === 'OP' && (this.cur().value === '*' || this.cur().value === '/')) {
+        const op = this.nxt();
+        left = ['bin', op.value, left, this.parseUnary(), op];
+      }
+      return left;
+    }
+    parseUnary() {
+      if (this.cur().kind === 'OP' && (this.cur().value === '+' || this.cur().value === '-')) {
+        const op = this.nxt();
+        const e = this.parseUnary();
+        return op.value === '-' ? ['neg', e, op] : e;
+      }
+      return this.parsePrimary();
+    }
+    parsePrimary() {
+      const c = this.cur();
+      if (c.kind === 'NUM' || c.kind === 'STR') { this.nxt(); return ['lit', c.value]; }
+      if (c.kind === 'ID') {
+        const k = this.kw();
+        if (k !== null && FUNCS.includes(k)) {
+          this.nxt();
+          if (!this.isOp('(')) this.err(`หลัง ${c.value} ต้องมีวงเล็บ ( ) เช่น ${c.value}(...)`);
+          return ['call', k, this.parseArgs(k === 'btd' || k === 'dty'), c];
+        }
+        if (k !== null && GATES.includes(k)) {
+          this.err(`${c.value} ต้องเขียนเป็นนิพจน์เต็ม เช่น ${c.value} = (A = B) หรือ ${c.value}(A, B) (ใส่ในวงเล็บถ้าจะรวมกับการคำนวณ)`);
+        }
+        if (k === 'if' || k === 'else' || k === 'loop' || k === 'def' || k === 'ret') {
+          this.err(`ใช้ ${c.value} ภายในนิพจน์ไม่ได้`);
+        }
+        if (k === null && c.value !== TRUE_W && c.value !== FALSE_W && this.peek().kind === 'OP' && this.peek().value === '(') {
+          this.nxt();
+          return ['ucall', c.value, this.parseArgs(false), c];
+        }
+        this.nxt();
+        if (c.value === TRUE_W) return ['lit', true];
+        if (c.value === FALSE_W) return ['lit', false];
+        return ['var', c.value, c];
+      }
+      if (c.kind === 'OP' && c.value === '[') {
+        this.nxt();
+        const name = this.cur();
+        if (!this.plainName(name)) this.err('ในกล่อง [ ] ต้องขึ้นต้นด้วยชื่อตัวแปร เช่น [X.0]');
+        this.nxt();
+        if (!this.isOp('.')) this.err(`หลังชื่อ ${name.value} ต้องมีจุดแล้วตามด้วยเลขตำแหน่ง เช่น [${name.value}.0] (จุดต้องติดกับชื่อตัวแปร)`);
+        this.nxt();
+        const ix = this.cur();
+        let inode;
+        if (ix.kind === 'NUM' && typeof ix.value === 'bigint') {
+          this.nxt();
+          inode = ['lit', ix.value];
+        } else if (this.plainName(ix)) {
+          this.nxt();
+          inode = ['var', ix.value, ix];
+        } else {
+          this.err(`หลังจุดต้องเป็นเลขตำแหน่งจำนวนเต็ม หรือชื่อตัวแปร เช่น [${name.value}.0]`);
+        }
+        this.expectOp(']', 'ลืมปิดกล่อง ] ให้ครบคู่', c);
+        return ['index', name.value, inode, c];
+      }
+      if (c.kind === 'OP' && c.value === '(') {
+        this.nxt();
+        const e = this.parseExpr();
+        this.expectOp(')', 'ลืมปิดวงเล็บ ) ให้ครบคู่', c);
+        return e;
+      }
+      this.err(`ไวยากรณ์ผิด: ตรงนี้ควรเป็นตัวเลข ข้อความ ตัวแปร หรือนิพจน์ แต่เจอ ${_desc(c)}`);
+    }
+    parseArgs(assignOk) {
+      const o = this.expectOp('(', 'ต้องมีวงเล็บ (');
+      const args = [];
+      if (this.isOp(')')) { this.nxt(); return args; }
+      for (;;) {
+        const c = this.cur();
+        if (assignOk && args.length === 0 && c.kind === 'ID' && this.kw() === null
+            && this.peek().kind === 'EQ' && c.value !== TRUE_W && c.value !== FALSE_W) {
+          this.nxt();
+          this.nxt();
+          args.push(['assign', c.value, this.parseExpr(), c]);
+        } else {
+          args.push(this.parseExpr());
+        }
+        if (this.isOp(',')) { this.nxt(); continue; }
+        if (this.isOp(')')) { this.nxt(); return args; }
+        this.err(`ในวงเล็บต้องคั่นด้วย , หรือปิดด้วย ) แต่เจอ ${_desc(this.cur())}`, this.cur().kind === 'EOF' ? o : null);
+      }
+    }
+  }
+
+  // ---------- Interpreter ----------
+  class Interp {
+    constructor(host) {
+      this.vars = new Map();
+      this.funcs = new Map();
+      this.locals = null;
+      this.depth = 0;
+      this.host = host;
+      this.steps = 0;
+      this.maxSteps = host.maxSteps || 3000000;
+      this.outChars = 0;
+      this.maxOut = host.maxOut || 300000;
+    }
+    lookup(name) { return this.locals !== null && this.locals.has(name) ? this.locals.get(name) : this.vars.get(name); }
+    known(name) { return (this.locals !== null && this.locals.has(name)) || this.vars.has(name); }
+    put(name, v) { (this.locals !== null ? this.locals : this.vars).set(name, v); }
+    write(s) {
+      this.outChars += s.length;
+      if (this.outChars > this.maxOut) throw new RunbitError('ผลลัพธ์ยาวเกินไป หยุดให้อัตโนมัติ');
+      this.host.write(s);
+    }
+    tick() {
+      if (++this.steps > this.maxSteps) {
+        throw new RunbitError(`โปรแกรมทำงานนานเกินไป (เกิน ${this.maxSteps.toLocaleString('en-US')} ขั้นตอน) หยุดให้อัตโนมัติ`);
+      }
+    }
+    err(msg, tok) { return tok ? new RunbitError(msg, tok.line, tok.col) : new RunbitError(msg); }
+
+    run(src) {
+      const prog = new Parser(tokenize(src)).parseProgram();
+      for (const st of prog) if (st[0] === 'def') this.funcs.set(st[1], [st[2], st[3]]);
+      this.execBlock(prog);
+    }
+    execBlock(stmts) { for (const st of stmts) this.exec(st); }
+
+    exec(st) {
+      this.tick();
+      const k = st[0];
+      if (k === 'assign') {
+        this.ev(st);
+      } else if (k === 'def') {
+        this.funcs.set(st[1], [st[2], st[3]]);
+      } else if (k === 'massign') {
+        const names = st[1], v = this.ev(st[2]), tok = st[3];
+        if (!(v instanceof Tuple)) {
+          throw this.err(`ฝั่งขวามี 1 ค่า แต่ตัวแปรมี ${names.length} ตัว (ฝั่งขวาต้องเป็นชุดคำสั่งที่ ret หลายค่า หรือ bits(...))`, tok);
+        }
+        if (v.items.length !== names.length) {
+          const hint = st[2][0] === 'call' && st[2][1] === 'bits' ? ' (ถ้าใช้ bits ลองใส่ความกว้าง เช่น bits(x, 4))' : '';
+          throw this.err(`ฝั่งขวาให้ ${v.items.length} ค่า แต่ตัวแปรมี ${names.length} ตัว${hint}`, tok);
+        }
+        names.forEach((nm, i) => this.put(nm, v.items[i]));
+      } else if (k === 'ret') {
+        if (this.locals === null) throw this.err('ret ใช้ได้เฉพาะภายในบล็อก def', st[2]);
+        const vals = st[1].map((a) => this.ev(a));
+        throw new ReturnSignal(vals.length === 0 ? '' : vals.length === 1 ? vals[0] : new Tuple(vals));
+      } else if (k === 'expr') {
+        const e = st[1];
+        const v = this.ev(e);
+        if (e[0] === 'gate' || e[0] === 'gatefn') this.write(fmt(v) + '\n');
+      } else if (k === 'if') {
+        if (truthy(this.ev(st[1]))) this.execBlock(st[2]);
+        else if (st[3] !== null) this.execBlock(st[3]);
+      } else if (k === 'loop') {
+        let n = this.ev(st[1]);
+        if (typeof n === 'boolean' || typeof n === 'string' || isSeq(n) || (typeof n === 'number' && !Number.isInteger(n))) {
+          throw this.err('จำนวนรอบของ loop ต้องเป็นจำนวนเต็ม', st[3]);
+        }
+        n = typeof n === 'number' ? BigInt(n) : n;
+        if (n < 0n) throw this.err('จำนวนรอบของ loop ต้องไม่ติดลบ', st[3]);
+        if (n > BigInt(MAX_LOOP)) throw this.err(`จำนวนรอบมากเกินไป (สูงสุด ${MAX_LOOP.toLocaleString('en-US')} รอบ)`, st[3]);
+        const cnt = Number(n);
+        for (let i = 1; i <= cnt; i++) {
+          this.tick();
+          this.put('_', BigInt(i));
+          this.execBlock(st[2]);
+        }
+      }
+    }
+
+    ev(n) {
+      const k = n[0];
+      if (k === 'lit') return n[1];
+      if (k === 'var') {
+        if (!this.known(n[1])) throw this.err(`ตัวแปร '${n[1]}' ยังไม่ได้กำหนดค่า (ต้องเขียน ${n[1]} = ...; ก่อนใช้)`, n[2]);
+        return this.lookup(n[1]);
+      }
+      if (k === 'assign') {
+        const v = this.ev(n[2]);
+        this.put(n[1], v);
+        return v;
+      }
+      if (k === 'neg') {
+        const v = this.ev(n[1]);
+        if (typeof v === 'string' || isSeq(v)) throw this.err('ใส่เครื่องหมายลบหน้าข้อความหรือชุดค่าไม่ได้', n[2]);
+        if (typeof v === 'boolean') return v ? -1n : 0n;
+        return -v;
+      }
+      if (k === 'bin') return this.arith(n[1], this.ev(n[2]), this.ev(n[3]), n[4]);
+      if (k === 'chain') return this.pieces(n).every(Boolean);
+      if (k === 'gate') {
+        const ps = this.pieces(n[2]);
+        if (n[1] === 'and') return ps.every(Boolean);
+        if (n[1] === 'or') return ps.some(Boolean);
+        return ps.filter(Boolean).length % 2 === 1;
+      }
+      if (k === 'gatefn') {
+        if (n[2].length === 0) throw this.err(`${n[1].toUpperCase()}( ) ต้องมีอย่างน้อย 1 ค่า`, n[3]);
+        const vs = n[2].map((a) => truthy(this.ev(a)));
+        if (n[1] === 'and') return vs.every(Boolean);
+        if (n[1] === 'or') return vs.some(Boolean);
+        return vs.filter(Boolean).length % 2 === 1;
+      }
+      if (k === 'index') {
+        const name = n[1], tok = n[3];
+        if (!this.known(name)) throw this.err(`ตัวแปร '${name}' ยังไม่ได้กำหนดค่า (ต้องเขียน ${name} = mr(...); ก่อนใช้)`, tok);
+        const lst = this.lookup(name);
+        if (!Array.isArray(lst)) throw this.err(`'${name}' ไม่ใช่ชุดที่สร้างด้วย mr จึงใช้ [${name}.ตำแหน่ง] ไม่ได้`, tok);
+        const i = this.ev(n[2]);
+        if (typeof i !== 'bigint') throw this.err('ตำแหน่งต้องเป็นจำนวนเต็ม (เริ่มนับที่ 0)', tok);
+        if (i < 0n || i >= BigInt(lst.length)) {
+          const rng = lst.length ? `ใช้ได้ตั้งแต่ 0 ถึง ${lst.length - 1}` : 'ชุดนี้ว่างเปล่า';
+          throw this.err(`ตำแหน่ง ${i} เกินช่วง ชุด '${name}' มี ${lst.length} ตัว ${rng}`, tok);
+        }
+        return lst[Number(i)];
+      }
+      if (k === 'call') return this.call(n);
+      if (k === 'ucall') return this.ucall(n);
+      throw this.err('นิพจน์ที่ไม่รู้จัก');
+    }
+
+    ucall(n) {
+      const name = n[1], args = n[2], tok = n[3];
+      if (!this.funcs.has(name)) throw this.err(`ไม่พบชุดคำสั่ง '${name}' (ต้องประกาศด้วย def ${name} (...) { ... } ก่อน)`, tok);
+      const [params, body] = this.funcs.get(name);
+      if (args.length !== params.length) throw this.err(`ชุดคำสั่ง ${name} รับ ${params.length} ค่า แต่ใส่มา ${args.length} ค่า`, tok);
+      const vals = args.map((a) => this.ev(a));
+      if (this.depth >= 100) throw this.err('เรียกชุดคำสั่งซ้อนกันลึกเกิน 100 ชั้น (ชุดคำสั่งเรียกตัวเองไม่จบหรือเปล่า?)', tok);
+      const saved = this.locals;
+      this.locals = new Map(params.map((p, i) => [p, vals[i]]));
+      this.depth++;
+      try {
+        this.execBlock(body);
+        return '';
+      } catch (r) {
+        if (r instanceof ReturnSignal) return r.value;
+        throw r;
+      } finally {
+        this.locals = saved;
+        this.depth--;
+      }
+    }
+
+    pieces(n) {
+      if (n[0] !== 'chain') return [truthy(this.ev(n))];
+      const vals = n[1].map((i) => this.ev(i));
+      const out = [];
+      n[2].forEach((op, j) => {
+        const r = equal(vals[j], vals[j + 1]);
+        out.push(op === 'EQ' ? r : !r);
+      });
+      return out;
+    }
+
+    arith(op, a, b, tok) {
+      if (isSeq(a) || isSeq(b)) throw this.err('คำนวณกับชุดค่าหลายค่าโดยตรงไม่ได้ ให้แยกก่อนด้วย A, B = ...;', tok);
+      if (op === '+' && (typeof a === 'string' || typeof b === 'string')) return fmt(a) + fmt(b);
+      if (typeof a === 'string' || typeof b === 'string') {
+        throw this.err(`ใช้ '${op}' กับข้อความไม่ได้ (ข้อความใช้ได้เฉพาะ + เพื่อต่อกัน)`, tok);
+      }
+      if (typeof a === 'boolean') a = a ? 1n : 0n;
+      if (typeof b === 'boolean') b = b ? 1n : 0n;
+      const bothInt = typeof a === 'bigint' && typeof b === 'bigint';
+      if (op === '+') return bothInt ? a + b : Number(a) + Number(b);
+      if (op === '-') return bothInt ? a - b : Number(a) - Number(b);
+      if (op === '*') return bothInt ? a * b : Number(a) * Number(b);
+      if ((typeof b === 'bigint' && b === 0n) || (typeof b === 'number' && b === 0)) throw this.err('หารด้วยศูนย์ไม่ได้', tok);
+      if (bothInt) return a % b === 0n ? a / b : Number(a) / Number(b);
+      return Number(a) / Number(b);
+    }
+
+    binText(v, tok, label) {
+      let s;
+      if (typeof v === 'boolean') s = v ? '1' : '0';
+      else if (typeof v === 'bigint' && v >= 0n) s = v.toString();
+      else if (typeof v === 'string') s = v.trim();
+      else s = fmt(v);
+      if (!s || /[^01]/.test(s)) {
+        throw this.err(`${label}: '${fmt(v)}' ไม่ใช่เลขฐานสอง (ต้องมีแต่ 0 กับ 1) — ถ้าเป็นเลขฐาน 10 ให้แปลงก่อนด้วย dty() เช่น bits(dty(5), 4)`, tok);
+      }
+      return s;
+    }
+
+    bitfn(name, args, tok) {
+      const label = name === 'bit' ? 'bit' : 'bits';
+      const vals = args.map((a) => this.ev(a));
+      if (name === 'bit' && vals.length === 1) {
+        const v = vals[0];
+        if (typeof v === 'string') {
+          if (v.trim() === '0' || v.trim() === '1') return BigInt(v.trim());
+          throw this.err(`bit: '${v}' แปลงเป็นบิตไม่ได้ (ต้องเป็น 0 หรือ 1)`, tok);
+        }
+        if (v instanceof Tuple) throw this.err('bit ใช้กับชุดค่าหลายค่าไม่ได้', tok);
+        return truthy(v) ? 1n : 0n;
+      }
+      if (name === 'bit' && vals.length === 2) {
+        const s = this.binText(vals[0], tok, label), i = vals[1];
+        if (typeof i !== 'bigint' || i < 0n) throw this.err('bit: ตำแหน่งบิตต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป (0 = บิตขวาสุด)', tok);
+        return i < BigInt(s.length) ? BigInt(s[s.length - 1 - Number(i)]) : 0n;
+      }
+      if (name === 'bits' && (vals.length === 1 || vals.length === 2)) {
+        let s = this.binText(vals[0], tok, label);
+        if (vals.length === 2) {
+          const w = vals[1];
+          if (typeof w !== 'bigint' || !(w >= 1n && w <= 64n)) throw this.err('bits: ความกว้างต้องเป็นจำนวนเต็ม 1 ถึง 64', tok);
+          s = s.padStart(Number(w), '0');
+        }
+        return new Tuple(Array.from(s).map((ch) => BigInt(ch)));
+      }
+      throw this.err(name === 'bit' ? 'bit ใช้ได้แบบ bit(x) หรือ bit(x, ตำแหน่ง)' : 'bits ใช้ได้แบบ bits(x) หรือ bits(x, ความกว้าง)', tok);
+    }
+
+    mrfn(args, tok) {
+      const out = [];
+      for (const a of args) {
+        if (a[0] === 'bin' && a[1] === '-' && a[2][0] === 'lit' && a[3][0] === 'lit'
+            && typeof a[2][1] === 'bigint' && typeof a[3][1] === 'bigint') {
+          const lo = a[2][1], hi = a[3][1];
+          const step = lo <= hi ? 1n : -1n;
+          const size = (hi >= lo ? hi - lo : lo - hi) + 1n;
+          if (size > BigInt(MAX_LOOP)) throw this.err(`ช่วงใหญ่เกินไป (สูงสุด ${MAX_LOOP.toLocaleString('en-US')} ตัว)`, tok);
+          for (let x = lo; step > 0n ? x <= hi : x >= hi; x += step) out.push(x);
+          continue;
+        }
+        const v = this.ev(a);
+        if (isSeq(v)) throw this.err('mr ใส่ชุดซ้อนชุดไม่ได้ (รับได้เฉพาะตัวเลขกับข้อความ)', tok);
+        if (typeof v === 'boolean') throw this.err('mr รับเฉพาะตัวเลขกับข้อความ ถ้าเป็นจริง/เท็จ ให้แปลงด้วย bit() ก่อน', tok);
+        out.push(v);
+      }
+      return out;
+    }
+
+    call(n) {
+      const name = n[1], args = n[2], tok = n[3];
+      const label = { ipt: 'ipt', dy: 'dy', btd: 'btd', dty: 'dty', cr: 'cr', not: 'NOT', bit: 'bit', bits: 'bits', mr: 'mr' }[name];
+      if (name === 'bit' || name === 'bits') return this.bitfn(name, args, tok);
+      if (name === 'mr') return this.mrfn(args, tok);
+      if (name === 'dy') {
+        const vals = args.map((a) => this.ev(a));
+        this.write(vals.map(fmt).join(' ') + '\n');
+        return vals.length ? vals[vals.length - 1] : '';
+      }
+      if (name === 'ipt') {
+        if (args.length > 1) throw this.err('ipt รับข้อความถามได้อย่างมาก 1 ค่า เช่น ipt("ชื่อ: ")', tok);
+        const prompt = args.length ? fmt(this.ev(args[0])) : '';
+        const raw = this.host.input(prompt);
+        if (raw === null || raw === undefined) throw this.err('ไม่มีข้อมูลให้ ipt รับแล้ว (ข้อมูลนำเข้าหมด)', tok);
+        const text = String(raw).trim();
+        if (text.length > 1 && Array.from(text).every(isDigit) && text[0] === '0') return text;
+        const iv = pyInt(text);
+        if (iv !== null) return iv;
+        const fv = pyFloat(text);
+        if (fv !== null) return fv;
+        return text;
+      }
+      if (args.length !== 1) throw this.err(`${label} ต้องมีค่าในวงเล็บ 1 ค่า เช่น ${label}(5)`, tok);
+      let v = this.ev(args[0]);
+      if (isSeq(v)) throw this.err(`${label} ใช้กับชุดค่าหลายค่าไม่ได้ ให้แยกก่อนด้วย A, B = ...;`, tok);
+      if (name === 'not') return !truthy(v);
+      if (name === 'cr') return typeof v === 'string';
+      if (name === 'btd') {
+        if (typeof v === 'boolean') return v ? 1n : 0n;
+        if (typeof v === 'bigint' || typeof v === 'number') return v;
+        const r = parseBtdText(v);
+        if (r === null) throw this.err(`'${v}' ไม่ใช่เลขฐานสองที่ถูกต้อง (ต้องมีแต่ 0 กับ 1 เช่น btd("1010"))`, tok);
+        return r;
+      }
+      if (name === 'dty') {
+        if (typeof v === 'string') {
+          const r = pyInt(v.trim());
+          if (r === null) throw this.err(`dty แปลงข้อความ '${v}' ไม่ได้ (ต้องเป็นจำนวนเต็มฐาน 10)`, tok);
+          v = r;
+        }
+        if (typeof v === 'number') {
+          if (!Number.isInteger(v)) throw this.err('dty แปลงได้เฉพาะจำนวนเต็ม ไม่รองรับทศนิยม', tok);
+          v = BigInt(v);
+        }
+        if (typeof v === 'boolean') v = v ? 1n : 0n;
+        return v.toString(2);
+      }
+      return undefined;
+    }
+  }
+
+  // ---------- ส่วนที่เรียกใช้จากภายนอก ----------
+  function formatError(e, src) {
+    const where = e.line ? ` (บรรทัด ${e.line}, ตำแหน่งที่ ${e.col})` : '';
+    let s = `✖ ข้อผิดพลาด${where}: ${e.msg}`;
+    if (e.line) {
+      const lines = src.split('\n');
+      if (e.line > 0 && e.line <= lines.length) {
+        s += '\n    ' + lines[e.line - 1] + '\n    ' + ' '.repeat(Math.max(0, e.col - 1)) + '^';
+      }
+    }
+    return s;
+  }
+
+  // host: { write(str), input(prompt) -> string | null, maxSteps?, maxOut? }
+  function run(src, host) {
+    const it = new Interp(host);
+    try {
+      it.run(src);
+      return { ok: true };
+    } catch (e) {
+      if (e instanceof RangeError) e = new RunbitError('นิพจน์หรือบล็อกซ้อนกันลึกเกินไป');
+      if (e instanceof RunbitError) return { ok: false, error: e, text: formatError(e, src) };
+      throw e;
+    }
+  }
+
+  const api = { run, formatError, RunbitError };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Runbit = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>
 (function(){
   var code=document.getElementById('code'),inp=document.getElementById('inp'),out=document.getElementById('outbox');
@@ -1287,12 +2156,11 @@ if __name__ == '__main__':
     var buf='';
     var r;
     try{
-      if(!window.Runbit){out.className='err';out.textContent='โหลด runbit_core.js ไม่สำเร็จ ต้องอัปโหลดไฟล์นี้ด้วย';return;}
-    r=Runbit.run(code.value,{write:function(s){buf+=s;},input:function(p){
+      r=Runbit.run(code.value,{write:function(s){buf+=s;},input:function(p){
         if(q.length)return q.shift();
         var v=window.prompt(p||'ใส่ค่าที่ต้องการ');return v;}});
     }catch(e){out.className='err';out.textContent='เกิดข้อผิดพลาดภายในตัวแปลภาษา: '+e.message;return;}
-    if(r.ok){out.className='';out.textContent=buf.length?buf:'(โปรแกรมทำงานเสร็จ ไม่มีผลลัพธ์ — ลองใช้ Dy(...); เพื่อแสดงค่า)';}
+    if(r.ok){out.className='';out.textContent=buf.length?buf:'(โปรแกรมทำงานเสร็จ ไม่มีผลลัพธ์ — ลองใช้ dy(...); เพื่อแสดงค่า)';}
     else{out.className='err';out.textContent=(buf?buf+'\n':'')+r.text;}
   }
   document.getElementById('runbtn').addEventListener('click',run);
